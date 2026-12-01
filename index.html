@@ -5,6 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://api.qrserver.com; connect-src https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paweł Jankowicz — IT · FinTech · AI · Cybersecurity</title>
+<meta name="description" content="Portfolio Pawła Jankowicza: cyberbezpieczeństwo, dane i backend. Sześć projektów z kodem i dowodami na GitHubie, m.in. SOC Home Lab i TransactPulse.">
+<link rel="canonical" href="https://pawel123j.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pawel123j.github.io/">
+<meta property="og:title" content="Paweł Jankowicz — IT · FinTech · AI · Cybersecurity">
+<meta property="og:description" content="Portfolio Pawła Jankowicza: cyberbezpieczeństwo, dane i backend. Sześć projektów z kodem i dowodami na GitHubie, m.in. SOC Home Lab i TransactPulse.">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -255,6 +263,10 @@ section{padding:90px 0}
 .project p{color:var(--muted-2);font-size:13.5px;line-height:1.55}
 .project .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .project .tags span{font-size:10.5px;font-family:'JetBrains Mono';padding:4px 10px;border-radius:999px;background:rgba(168,140,255,.1);color:var(--violet);border:1px solid var(--line);letter-spacing:.5px}
+.project .proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.project .proof a{font-size:12.5px;font-family:'JetBrains Mono';padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--text);transition:all .2s}
+.project .proof a::after{content:" ↗"}
+.project .proof a:hover{border-color:var(--violet);color:var(--violet)}
 
 .timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .exp{position:relative;padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,20,38,.55),rgba(12,12,22,.55));overflow:hidden;transition:all .25s}
@@ -487,7 +499,7 @@ footer .links a svg{width:16px;height:16px}
       </h1>
       <p class="lede" data-i18n="hero_lede">Technik informatyk (EE.08 + EE.09) z doświadczeniem w obsłudze klientów firmowych w Banku Pekao S.A., student cyberbezpieczeństwa i analityki danych. Pasjonat AI, Linuksa, automatyzacji i tworzenia treści.</p>
       <div class="cta">
-        <a href="#contact" class="btn primary"><span data-i18n="hero_cta1">Pobierz CV</span> ↓</a>
+        <a href="#contact" class="btn primary"><span data-i18n="hero_cta1">Poproś o CV</span> →</a>
         <a href="#projects" class="btn"><span data-i18n="hero_cta2">Zobacz projekty</span> →</a>
         <a href="https://github.com/Pawel123j" target="_blank" rel="noopener" class="btn gh">
           <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.69-.01-1.36-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -658,6 +670,78 @@ footer .links a svg{width:16px;height:16px}
       <p data-i18n="proj_p">Mix bankowych usprawnień, AI-contentu, skryptów i domowego laba. Niektóre wyszły, niektóre się sypnęły — wszystkich się nauczyłem.</p>
     </div>
     <div class="projects-grid">
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🛡️</div></div>
+        <div class="body">
+          <h4>SOC Home Lab</h4>
+          <p data-i18n="fl_soc_p">Domowy SOC: Wazuh i Active Directory, reguły detekcji SIEM oraz dokumentacja infrastruktury.</p>
+          <div class="tags"><span>Wazuh</span><span>Active Directory</span><span>SIEM</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/tree/main/docs" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🚨</div></div>
+        <div class="body">
+          <h4>ScamShield Senior</h4>
+          <p data-i18n="fl_scam_p">Wykrywanie oszustw wymierzonych w seniorów — heurystyki, bezpieczny UX i testy aplikacji webowej.</p>
+          <div class="tags"><span>Heuristics</span><span>Secure UX</span><span>Web tests</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/scamshield" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/scamshield/tree/main/public/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">📈</div></div>
+        <div class="body">
+          <h4>TransactPulse</h4>
+          <p data-i18n="fl_tp_p">Potok danych finansowych: Kafka, Spark, Delta Lake i DuckDB, opisany w inżynierskim case study.</p>
+          <div class="tags"><span>Kafka</span><span>Spark</span><span>Delta Lake</span><span>DuckDB</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/TransactPulse" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/TransactPulse/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🛒</div></div>
+        <div class="body">
+          <h4>ShopFlow</h4>
+          <p data-i18n="fl_shop_p">Sklep full-stack: React, Express, Prisma, uwierzytelnianie i demonstracyjny checkout.</p>
+          <div class="tags"><span>React</span><span>Express</span><span>Prisma</span><span>Auth</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/E-commerce-fullstack" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/E-commerce-fullstack/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">📅</div></div>
+        <div class="body">
+          <h4>BookingFlow Studio</h4>
+          <p data-i18n="fl_book_p">Rezerwacje w przeglądarce: harmonogramy, strefy czasowe i zapis danych po stronie klienta.</p>
+          <div class="tags"><span>Scheduling</span><span>Time zones</span><span>JS</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/booking-browser" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🐍</div></div>
+        <div class="body">
+          <h4>Elegant Snake</h4>
+          <p data-i18n="fl_snake_p">Gra w C# i Avalonii — zarządzanie stanem i testy automatyczne.</p>
+          <div class="tags"><span>C#</span><span>Avalonia</span><span>Tests</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/SNAKE" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
       <div class="project">
         <div class="pic"><div class="emo">🤖</div></div>
         <div class="body">
@@ -814,7 +898,7 @@ footer .links a svg{width:16px;height:16px}
           </div>
           <div class="ai-meta">
             <div class="ai-name">Paweł <span>AI</span></div>
-            <div class="ai-sub" data-i18n="ai_sub">● Online · trenowany na profilu Pawła</div>
+            <div class="ai-sub" data-i18n="ai_sub">● Online · reguły słów kluczowych, bez ML</div>
           </div>
           <span class="live">LIVE</span>
         </div>
@@ -1033,7 +1117,7 @@ const I18N = {
     hero_tag:"Kraków · Remote · Otwarty na rozwój w IT",
     hero_hi:"Cześć, jestem", role:"IT · FinTech · AI",
     hero_lede:"Technik informatyk (EE.08 + EE.09) z doświadczeniem w obsłudze klientów firmowych w Banku Pekao S.A., student cyberbezpieczeństwa i analityki danych. Pasjonat AI, Linuksa, automatyzacji i tworzenia treści.",
-    hero_cta1:"Pobierz CV", hero_cta2:"Zobacz projekty", contact_me:"Kontakt",
+    hero_cta1:"Poproś o CV", hero_cta2:"Zobacz projekty", contact_me:"Kontakt",
     about_kicker:"o mnie", about_h:"Technik IT,", about_h2:"student, twórca",
     about_h3:"Technik Informatyk z dyplomami EE.08 + EE.09 i głową w chmurach AI.",
     about_p1:"Skończyłem technikum informatyczne w Bochni — zdałem pełne kwalifikacje EE.08 (montaż i eksploatacja systemów komputerowych, urządzeń peryferyjnych i sieci) oraz EE.09 (programowanie, tworzenie i administrowanie stronami internetowymi i bazami danych). Składam komputery, instaluję systemy, konfiguruję sieci, piszę w PHP/SQL/Pythonie, robię dashboardy w Excelu i edytuję wideo w Premiere.",
@@ -1077,6 +1161,14 @@ const I18N = {
     proj_kicker:"projekty", proj_h:"Wybrane", proj_h2:"projekty",
     proj_p:"Mix bankowych usprawnień, AI-contentu, skryptów i domowego laba. Niektóre wyszły, niektóre się sypnęły — wszystkich się nauczyłem.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"Domowy SOC: Wazuh i Active Directory, reguły detekcji SIEM oraz dokumentacja infrastruktury.",
+    fl_scam_p:"Wykrywanie oszustw wymierzonych w seniorów — heurystyki, bezpieczny UX i testy aplikacji webowej.",
+    fl_tp_p:"Potok danych finansowych: Kafka, Spark, Delta Lake i DuckDB, opisany w inżynierskim case study.",
+    fl_shop_p:"Sklep full-stack: React, Express, Prisma, uwierzytelnianie i demonstracyjny checkout.",
+    fl_book_p:"Rezerwacje w przeglądarce: harmonogramy, strefy czasowe i zapis danych po stronie klienta.",
+    fl_snake_p:"Gra w C# i Avalonii — zarządzanie stanem i testy automatyczne.",
+    proj_code:"Kod",
+    proj_evidence:"Dowód",
     proj_ai_p:"Próba kanału z AI-contentem: scenariusze w ChatGPT/Claude, generacja głosów w ElevenLabs, wideo w Kling AI, montaż w Premiere. Wyszło średnio — ale kupę wiedzy zostało.",
     proj1_h:"Banking Helpdesk Workflow",
     proj1_p:"Optymalizacja procesów wsparcia dla klientów firmowych Pekao — szybsza reakcja, lepsza dokumentacja zgłoszeń, mniej eskalacji.",
@@ -1096,7 +1188,7 @@ const I18N = {
     proj9_p:"Arkusze, formuły, Power Query i wizualizacje BI — raporty, KPI, prognozy. Średnio-zaawansowany Excel, advanced Power BI.",
     contact_kicker:"kontakt", contact_h:"Pogadajmy",
     contact_p:"Otwarty na rolę w IT/security/data, FinTech, freelance video AI i ciekawą współpracę.",
-    chat_title:"AI Asystent Pawła", chat_ph:"Zapytaj cokolwiek...", ai_sub:"● Online · trenowany na profilu Pawła",
+    chat_title:"AI Asystent Pawła", chat_ph:"Zapytaj cokolwiek...", ai_sub:"● Online · reguły słów kluczowych, bez ML",
     f_name:"Imię i nazwisko", f_email:"E-mail", f_msg:"Wiadomość", f_send:"Wyślij wiadomość →", f_or:"lub bezpośrednio:", f_hint:"↑ wiadomość trafi prosto na mojego maila",
     ct_email_l:"E-mail · najlepszy sposób", ct_gh_l:"GitHub · projekty i kod", ct_phone_l:"Telefon · pon–pt, 9–17",
     ct_loc_l:"Lokalizacja", ct_loc_v:"Kraków, PL · Remote OK",
@@ -1109,7 +1201,7 @@ const I18N = {
     hero_tag:"Kraków · Remote · Open to grow in IT",
     hero_hi:"Hi, I'm", role:"IT · FinTech · AI",
     hero_lede:"IT Technician (EE.08 + EE.09), former corporate customer support specialist at Bank Pekao S.A., Cybersecurity & Data Analytics student. AI, Linux, automation and content creation enthusiast.",
-    hero_cta1:"Download CV", hero_cta2:"View projects", contact_me:"Contact",
+    hero_cta1:"Request CV", hero_cta2:"View projects", contact_me:"Contact",
     about_kicker:"about", about_h:"IT technician,", about_h2:"student, creator",
     about_h3:"IT Technician with EE.08 + EE.09 diplomas and a head full of AI.",
     about_p1:"I graduated from IT technical school in Bochnia with full EE.08 (assembly and operation of computer systems, peripherals and networks) and EE.09 (programming, building and administering websites and databases) qualifications. I build PCs, install OSes, configure networks, write PHP/SQL/Python, build Excel dashboards and edit video in Premiere.",
@@ -1154,6 +1246,14 @@ const I18N = {
     proj_kicker:"projects", proj_h:"Selected", proj_h2:"projects",
     proj_p:"A mix of banking improvements, AI content, scripts and a home lab. Some worked, some flopped — learned from all.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"Home SOC: Wazuh and Active Directory, SIEM detection rules and infrastructure documentation.",
+    fl_scam_p:"Detecting scams aimed at seniors — heuristics, secure UX and web app tests.",
+    fl_tp_p:"Financial data pipeline: Kafka, Spark, Delta Lake and DuckDB, described in an engineering case study.",
+    fl_shop_p:"Full-stack shop: React, Express, Prisma, authentication and a demo checkout.",
+    fl_book_p:"In-browser booking: scheduling, time zones and client-side persistence.",
+    fl_snake_p:"A C# and Avalonia game — state management and automated tests.",
+    proj_code:"Code",
+    proj_evidence:"Evidence",
     proj_ai_p:"Tried an AI-content channel: scripts in ChatGPT/Claude, voices in ElevenLabs, video in Kling AI, edits in Premiere. Didn't blow up — but the toolbox stayed.",
     proj1_h:"Banking Helpdesk Workflow",
     proj1_p:"Improving support for Pekao corporate clients — faster response, better ticket docs, fewer escalations.",
@@ -1173,7 +1273,7 @@ const I18N = {
     proj9_p:"Sheets, formulas, Power Query and BI visuals — reports, KPIs, forecasts. Intermediate Excel, advanced Power BI.",
     contact_kicker:"contact", contact_h:"Let's talk",
     contact_p:"Open to roles in IT/security/data, FinTech, AI video freelance and interesting collabs.",
-    chat_title:"Paweł's AI Assistant", chat_ph:"Ask me anything...", ai_sub:"● Online · trained on Paweł's profile",
+    chat_title:"Paweł's AI Assistant", chat_ph:"Ask me anything...", ai_sub:"● Online · keyword-rule answers, no ML",
     f_name:"Full name", f_email:"Email", f_msg:"Message", f_send:"Send message →", f_or:"or directly:", f_hint:"↑ message goes straight to my inbox",
     ct_email_l:"Email · best way", ct_gh_l:"GitHub · projects and code", ct_phone_l:"Phone · Mon–Fri, 9–17",
     ct_loc_l:"Location", ct_loc_v:"Kraków, PL · Remote OK",
@@ -1186,7 +1286,7 @@ const I18N = {
     hero_tag:"Cracovie · Remote · Ouvert à évoluer en IT",
     hero_hi:"Bonjour, je suis", role:"IT · FinTech · IA",
     hero_lede:"Technicien Informatique (EE.08 + EE.09), ancien conseiller au service d’assistance aux entreprises de Bank Pekao S.A., étudiant en cybersécurité et analyse de données. Passionné d'IA, Linux, automatisation et création de contenu.",
-    hero_cta1:"Télécharger le CV", hero_cta2:"Voir les projets", contact_me:"Contact",
+    hero_cta1:"Demander le CV", hero_cta2:"Voir les projets", contact_me:"Contact",
     about_kicker:"à propos", about_h:"Technicien IT,", about_h2:"étudiant, créateur",
     about_h3:"Technicien Informatique diplômé EE.08 + EE.09, la tête dans l'IA.",
     about_p1:"J'ai terminé le lycée technique informatique à Bochnia — j'ai validé les qualifications EE.08 (montage et exploitation des systèmes informatiques, périphériques et réseaux) et EE.09 (programmation, création et administration de sites web et bases de données). Je monte des PC, j'installe des OS, je configure des réseaux, je code en PHP/SQL/Python, je fais des dashboards Excel et je monte de la vidéo dans Premiere.",
@@ -1231,6 +1331,14 @@ const I18N = {
     proj_kicker:"projets", proj_h:"Projets", proj_h2:"sélectionnés",
     proj_p:"Un mix d'optimisations bancaires, de contenu IA, de scripts et d'un home lab. Certains ont marché, d'autres se sont plantés — j'ai appris de chacun.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"SOC maison : Wazuh et Active Directory, règles de détection SIEM et documentation de l'infrastructure.",
+    fl_scam_p:"Détection des arnaques visant les seniors — heuristiques, UX sécurisée et tests de l'application web.",
+    fl_tp_p:"Pipeline de données financières : Kafka, Spark, Delta Lake et DuckDB, décrit dans une étude de cas technique.",
+    fl_shop_p:"Boutique full-stack : React, Express, Prisma, authentification et paiement de démonstration.",
+    fl_book_p:"Réservations dans le navigateur : planification, fuseaux horaires et persistance côté client.",
+    fl_snake_p:"Jeu en C# et Avalonia — gestion d'état et tests automatisés.",
+    proj_code:"Code",
+    proj_evidence:"Preuves",
     proj_ai_p:"Tentative de chaîne avec contenu IA : scripts dans ChatGPT/Claude, voix dans ElevenLabs, vidéo dans Kling AI, montage dans Premiere. N'a pas explosé — mais la boîte à outils est restée.",
     proj1_h:"Workflow Helpdesk Bancaire",
     proj1_p:"Amélioration du support pour les clients corporate Pekao — réponse plus rapide, meilleure documentation, moins d'escalades.",
@@ -1250,7 +1358,7 @@ const I18N = {
     proj9_p:"Feuilles, formules, Power Query et visuels BI — rapports, KPI, prévisions. Excel intermédiaire, Power BI avancé.",
     contact_kicker:"contact", contact_h:"Discutons",
     contact_p:"Ouvert à des rôles en IT/sécurité/data, FinTech, freelance vidéo IA et collaborations intéressantes.",
-    chat_title:"Assistant IA de Paweł", chat_ph:"Pose-moi n'importe quelle question...", ai_sub:"● En ligne · entraîné sur le profil de Paweł",
+    chat_title:"Assistant IA de Paweł", chat_ph:"Pose-moi n'importe quelle question...", ai_sub:"● En ligne · règles de mots-clés, sans ML",
     f_name:"Nom complet", f_email:"E-mail", f_msg:"Message", f_send:"Envoyer le message →", f_or:"ou directement :", f_hint:"↑ le message arrive directement dans ma boîte mail",
     ct_email_l:"E-mail · le meilleur canal", ct_gh_l:"GitHub · projets et code", ct_phone_l:"Téléphone · lun–ven, 9–17",
     ct_loc_l:"Localisation", ct_loc_v:"Cracovie, PL · Remote OK",
@@ -1263,7 +1371,7 @@ const I18N = {
     hero_tag:"Krakau · Remote · Offen, in IT zu wachsen",
     hero_hi:"Hallo, ich bin", role:"IT · FinTech · KI",
     hero_lede:"IT-Techniker (EE.08 + EE.09), ehemaliger Mitarbeiter der Firmenkunden-Hotline der Bank Pekao S.A., Student für Cybersicherheit und Datenanalytik. Begeistert von KI, Linux, Automatisierung und Content Creation.",
-    hero_cta1:"Lebenslauf laden", hero_cta2:"Projekte ansehen", contact_me:"Kontakt",
+    hero_cta1:"Lebenslauf anfragen", hero_cta2:"Projekte ansehen", contact_me:"Kontakt",
     about_kicker:"über mich", about_h:"IT-Techniker,", about_h2:"Student, Creator",
     about_h3:"IT-Techniker mit EE.08 + EE.09 und Kopf voller KI.",
     about_p1:"Ich habe das IT-Technikum in Bochnia abgeschlossen — mit den vollen Qualifikationen EE.08 (Montage und Betrieb von Computersystemen, Peripheriegeräten und Netzwerken) und EE.09 (Programmierung, Erstellung und Administration von Websites und Datenbanken). Ich baue PCs, installiere OS, konfiguriere Netzwerke, schreibe in PHP/SQL/Python, baue Excel-Dashboards und schneide Videos in Premiere.",
@@ -1308,6 +1416,14 @@ const I18N = {
     proj_kicker:"projekte", proj_h:"Ausgewählte", proj_h2:"Projekte",
     proj_p:"Mix aus Banking-Verbesserungen, KI-Content, Skripten und Home Lab. Manches lief, manches floppte — aus allem gelernt.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"Heim-SOC: Wazuh und Active Directory, SIEM-Erkennungsregeln und Infrastruktur-Dokumentation.",
+    fl_scam_p:"Erkennung von Betrug an Senioren — Heuristiken, sichere UX und Tests der Web-App.",
+    fl_tp_p:"Finanzdaten-Pipeline: Kafka, Spark, Delta Lake und DuckDB, beschrieben in einer technischen Fallstudie.",
+    fl_shop_p:"Full-Stack-Shop: React, Express, Prisma, Authentifizierung und ein Demo-Checkout.",
+    fl_book_p:"Buchungen im Browser: Terminplanung, Zeitzonen und clientseitige Speicherung.",
+    fl_snake_p:"Ein Spiel in C# und Avalonia — State-Management und automatisierte Tests.",
+    proj_code:"Code",
+    proj_evidence:"Nachweis",
     proj_ai_p:"Versuch eines KI-Content-Kanals: Skripte in ChatGPT/Claude, Stimmen in ElevenLabs, Video in Kling AI, Schnitt in Premiere. Hat nicht gezündet — aber der Werkzeugkasten ist geblieben.",
     proj1_h:"Banking-Helpdesk-Workflow",
     proj1_p:"Optimierung des Supports für Pekao-Firmenkunden — schnellere Reaktion, bessere Doku, weniger Eskalationen.",
@@ -1327,7 +1443,7 @@ const I18N = {
     proj9_p:"Sheets, Formeln, Power Query und BI-Visuals — Reports, KPIs, Prognosen. Excel Mittelstufe, Power BI fortgeschritten.",
     contact_kicker:"kontakt", contact_h:"Reden wir",
     contact_p:"Offen für Rollen in IT/Security/Data, FinTech, KI-Video-Freelance und spannende Kollabos.",
-    chat_title:"Pawełs KI-Assistent", chat_ph:"Frag mich alles...", ai_sub:"● Online · trainiert auf Pawełs Profil",
+    chat_title:"Pawełs KI-Assistent", chat_ph:"Frag mich alles...", ai_sub:"● Online · Stichwort-Regeln, ohne ML",
     f_name:"Vor- und Nachname", f_email:"E-Mail", f_msg:"Nachricht", f_send:"Nachricht senden →", f_or:"oder direkt:", f_hint:"↑ Nachricht geht direkt in mein Postfach",
     ct_email_l:"E-Mail · der beste Weg", ct_gh_l:"GitHub · Projekte und Code", ct_phone_l:"Telefon · Mo–Fr, 9–17",
     ct_loc_l:"Standort", ct_loc_v:"Krakau, PL · Remote OK",
@@ -1340,7 +1456,7 @@ const I18N = {
     hero_tag:"Cracovia · Remoto · Abierto a crecer en IT",
     hero_hi:"Hola, soy", role:"IT · FinTech · IA",
     hero_lede:"Técnico informático (EE.08 + EE.09) con experiencia en atención a empresas en Bank Pekao S.A., estudiante de ciberseguridad y analítica de datos. Apasionado de IA, Linux, automatización y creación de contenido.",
-    hero_cta1:"Descargar CV", hero_cta2:"Ver proyectos", contact_me:"Contacto",
+    hero_cta1:"Solicitar CV", hero_cta2:"Ver proyectos", contact_me:"Contacto",
     about_kicker:"sobre mí", about_h:"Técnico IT,", about_h2:"estudiante, creador",
     about_h3:"Técnico Informático con diplomas EE.08 + EE.09 y la cabeza llena de IA.",
     about_p1:"Terminé el técnico informático en Bochnia — con las cualificaciones completas EE.08 (montaje y operación de sistemas informáticos, periféricos y redes) y EE.09 (programación, creación y administración de sitios web y bases de datos). Monto PCs, instalo OS, configuro redes, programo en PHP/SQL/Python, hago dashboards en Excel y edito vídeo en Premiere.",
@@ -1385,6 +1501,14 @@ const I18N = {
     proj_kicker:"proyectos", proj_h:"Proyectos", proj_h2:"destacados",
     proj_p:"Mezcla de mejoras bancarias, contenido IA, scripts y home lab. Algunos salieron, otros se cayeron — de todos aprendí.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"SOC casero: Wazuh y Active Directory, reglas de detección SIEM y documentación de la infraestructura.",
+    fl_scam_p:"Detección de estafas dirigidas a personas mayores — heurísticas, UX segura y pruebas de la app web.",
+    fl_tp_p:"Pipeline de datos financieros: Kafka, Spark, Delta Lake y DuckDB, descrito en un caso de estudio técnico.",
+    fl_shop_p:"Tienda full-stack: React, Express, Prisma, autenticación y un checkout de demostración.",
+    fl_book_p:"Reservas en el navegador: planificación, zonas horarias y persistencia en el cliente.",
+    fl_snake_p:"Un juego en C# y Avalonia — gestión de estado y pruebas automatizadas.",
+    proj_code:"Código",
+    proj_evidence:"Evidencia",
     proj_ai_p:"Intento de canal con contenido IA: scripts en ChatGPT/Claude, voces en ElevenLabs, vídeo en Kling AI, montaje en Premiere. No explotó — pero la caja de herramientas se quedó.",
     proj1_h:"Workflow de Helpdesk Bancario",
     proj1_p:"Mejora del soporte para clientes corporativos de Pekao — respuesta más rápida, mejor documentación, menos escalados.",
@@ -1404,7 +1528,7 @@ const I18N = {
     proj9_p:"Hojas, fórmulas, Power Query y visuales BI — informes, KPIs, previsiones. Excel intermedio, Power BI avanzado.",
     contact_kicker:"contacto", contact_h:"Hablemos",
     contact_p:"Abierto a roles en IT/seguridad/data, FinTech, freelance vídeo IA y colaboraciones interesantes.",
-    chat_title:"Asistente IA de Paweł", chat_ph:"Pregúntame lo que sea...", ai_sub:"● Online · entrenado en el perfil de Paweł",
+    chat_title:"Asistente IA de Paweł", chat_ph:"Pregúntame lo que sea...", ai_sub:"● Online · reglas de palabras clave, sin ML",
     f_name:"Nombre completo", f_email:"E-mail", f_msg:"Mensaje", f_send:"Enviar mensaje →", f_or:"o directamente:", f_hint:"↑ el mensaje llega directo a mi bandeja",
     ct_email_l:"E-mail · la mejor vía", ct_gh_l:"GitHub · proyectos y código", ct_phone_l:"Teléfono · lun–vie, 9–17",
     ct_loc_l:"Ubicación", ct_loc_v:"Cracovia, PL · Remote OK",
@@ -1551,7 +1675,7 @@ const CHAT_BOT = {
       {k:["youtub","kanał","content","film"],r:"Próbowałem zostać YouTuberem z AI-contentem (scenariusze GPT/Claude, głosy ElevenLabs, wideo Kling, montaż Premiere). Nie wyszło, ale toolset i warsztat zostały."},
       {k:["unity","gra","game"],r:"Unity ogarniam jako początkujący — proste prototypy 2D/3D w C#, eksperymenty z mechaniką."},
       {k:["kontakt","email","mail","tel","github"],r:"📧 paweljanko123@gmail.com · ☎ +48 797 380 903 · 🐙 github.com/Pawel123j — wal śmiało."},
-      {k:["cv","życiorys"],r:"CV możesz pobrać przyciskiem 'Pobierz CV' w sekcji powitalnej (pdf w paczce z portfolio)."},
+      {k:["cv","życiorys"],r:"CV wysyłam na prośbę — napisz przez formularz albo e-mail w sekcji Kontakt (przycisk 'Poproś o CV' prowadzi prosto tam)."},
       {k:["cel","plan","gdzie","przyszł"],r:"Cel: dostać się do działu IT w bankowości, security ops albo do FinTechu. Aktualnie zbieram doświadczenie + studia + lab w domu."}
     ],
     fallback:"Hmm, nie do końca rozumiem 🤔. Spróbuj zapytać o skille, AI, hardware, bank, studia, EE.08/EE.09 albo kontakt."
@@ -1570,7 +1694,7 @@ const CHAT_BOT = {
       {k:["youtub","channel","content"],r:"I tried being a YouTuber with AI content (scripts in GPT/Claude, voices in ElevenLabs, video in Kling, edits in Premiere). Didn't pop, but the toolset and craft stayed."},
       {k:["unity","game"],r:"Unity I do as a beginner — simple 2D/3D prototypes in C#, mechanic experiments."},
       {k:["contact","email","mail","tel","phone","github"],r:"📧 paweljanko123@gmail.com · ☎ +48 797 380 903 · 🐙 github.com/Pawel123j — feel free."},
-      {k:["cv","resume"],r:"You can grab the CV via the 'Download CV' button in the hero section (pdf next to this portfolio)."},
+      {k:["cv","resume"],r:"I send my CV on request — write via the form or email in the Contact section (the 'Request CV' button takes you there)."},
       {k:["goal","plan","future"],r:"Goal: land in IT inside banking, security ops or FinTech. Right now I'm stacking experience + university + home lab."}
     ],
     fallback:"Hmm, not sure I follow 🤔. Try asking about skills, AI, hardware, banking, studies, EE.08/EE.09 or contact."
@@ -1589,7 +1713,7 @@ const CHAT_BOT = {
       {k:["youtub","chaîne","content","contenu"],r:"J'ai voulu faire YouTubeur avec du contenu IA (scripts GPT/Claude, voix ElevenLabs, vidéo Kling, montage Premiere). Pas pris, mais le toolkit est resté."},
       {k:["unity","jeu"],r:"Unity en débutant — prototypes 2D/3D simples en C#, expériences de mécanique."},
       {k:["contact","email","mail","tel","github"],r:"📧 paweljanko123@gmail.com · ☎ +48 797 380 903 · 🐙 github.com/Pawel123j — n'hésite pas."},
-      {k:["cv"],r:"Le CV est dispo via le bouton 'Télécharger le CV' dans le hero (pdf à côté de ce portfolio)."},
+      {k:["cv"],r:"J'envoie mon CV sur demande — écris-moi via le formulaire ou l'e-mail de la section Contact (le bouton 'Demander le CV' y mène)."},
       {k:["objectif","but","plan","futur"],r:"Objectif : entrer en IT bancaire, security ops ou FinTech. Pour l'instant je cumule expérience + études + home lab."}
     ],
     fallback:"Hmm, je ne suis pas sûr 🤔. Essaie : skills, IA, hardware, banque, études, EE.08/EE.09 ou contact."
@@ -1608,7 +1732,7 @@ const CHAT_BOT = {
       {k:["youtub","kanal","content"],r:"Ich wollte YouTuber mit KI-Content werden (Skripte GPT/Claude, Stimmen ElevenLabs, Video Kling, Schnitt Premiere). Hat nicht eingeschlagen, aber das Toolset ist geblieben."},
       {k:["unity","spiel","game"],r:"Unity als Anfänger — einfache 2D/3D-Prototypen in C#, Mechanik-Experimente."},
       {k:["kontakt","email","mail","tel","github"],r:"📧 paweljanko123@gmail.com · ☎ +48 797 380 903 · 🐙 github.com/Pawel123j — gerne."},
-      {k:["cv","lebenslauf"],r:"CV gibt's per Button 'Lebenslauf laden' im Hero (PDF neben diesem Portfolio)."},
+      {k:["cv","lebenslauf"],r:"Meinen CV schicke ich auf Anfrage — schreib mir über das Formular oder per E-Mail im Bereich Kontakt (der Button 'Lebenslauf anfragen' führt dorthin)."},
       {k:["ziel","plan","zukun"],r:"Ziel: in IT im Banking, Security Ops oder FinTech einsteigen. Jetzt sammle ich Erfahrung + Studium + Home Lab."}
     ],
     fallback:"Hmm, nicht ganz klar 🤔. Frag z.B. nach Skills, KI, Hardware, Bank, Studium, EE.08/EE.09 oder Kontakt."
@@ -1627,7 +1751,7 @@ const CHAT_BOT = {
       {k:["youtub","canal","content"],r:"Intenté ser YouTuber con contenido IA (scripts GPT/Claude, voces ElevenLabs, vídeo Kling, montaje Premiere). No despegó, pero el toolset se quedó."},
       {k:["unity","juego"],r:"Unity como principiante — prototipos 2D/3D simples en C#, experimentos de mecánica."},
       {k:["contact","email","mail","tel","github"],r:"📧 paweljanko123@gmail.com · ☎ +48 797 380 903 · 🐙 github.com/Pawel123j — sin problema."},
-      {k:["cv","curric"],r:"El CV está en el botón 'Descargar CV' en el hero (pdf junto a este portfolio)."},
+      {k:["cv","curric"],r:"Envío mi CV a petición — escríbeme con el formulario o por e-mail en la sección Contacto (el botón 'Solicitar CV' te lleva allí)."},
       {k:["objetivo","meta","plan","futur"],r:"Objetivo: entrar en IT bancario, security ops o FinTech. Ahora sumo experiencia + estudios + home lab."}
     ],
     fallback:"Hmm, no estoy seguro 🤔. Prueba: skills, IA, hardware, banco, estudios, EE.08/EE.09 o contacto."

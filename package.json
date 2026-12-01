@@ -1,0 +1,12 @@
+{
+  "name": "pawel123j-github-io",
+  "private": true,
+  "description": "Static portfolio site; package.json exists only to pin the test tooling.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node tests/site.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

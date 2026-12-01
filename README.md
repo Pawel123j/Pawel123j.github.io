@@ -17,16 +17,67 @@ Personal portfolio focused on **cybersecurity, data engineering and backend deve
 | [BookingFlow Studio](https://github.com/Pawel123j/booking-browser) | Scheduling, time zones, client-side persistence | [Screenshots](https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots) |
 | [Elegant Snake](https://github.com/Pawel123j/SNAKE) | C#, Avalonia, state management, automated testing | [Gameplay screenshots](https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots) |
 
+The website's **Projects** section shows these six as the first cards, in this order, each with a **Code** and an **Evidence** link to the URLs above. This table is the source of truth: `tests/site.test.js` reads it and fails if a card or link on the site differs.
+
 **Demo status:** These links point to code, documentation and evidence, not necessarily live deployments. Each repository documents its scope and limitations. Check its Actions tab for the latest CI status.
 
 ## This website repository
 
-- `index.html` — portfolio website (HTML, CSS, JavaScript).
+- `index.html` — portfolio website (HTML, CSS, JavaScript). `portfolio.html` is a byte-identical copy; keep both in sync.
+- `tests/site.test.js` — offline contract tests (see below); `package.json` / `package-lock.json` only pin the test tooling.
 - `pawel.png`, `pawelai.png` — site images.
-- `CV.pdf` — résumé available on the website.
+- No CV file is published. The hero button **Request CV** links to the contact section (`#contact`).
 - `GITHUB_PROFILE_README.md` — ready-to-copy profile introduction.
 
+**Share preview:** the title and description shown when the link is shared come from `<title>` and `<meta name="description">` in `index.html`; keep `og:title` and `og:description` identical to them. There is no `og:image` yet, so previews show text only.
+
 **To display the profile README on GitHub:** create a new **public** repository named exactly `Pawel123j` and copy the content of `GITHUB_PROFILE_README.md` to its root `README.md`. This website repository is separate and cannot directly display a GitHub profile README.
+
+## Privacy and external services
+
+| Element | Data source | Where it goes | Visibility |
+| --- | --- | --- | --- |
+| Name, photo, city, role history, e-mail and phone number in the page | written by the owner in `index.html` | nowhere; static file | **public** to every visitor and in the repository |
+| Fonts | Google Fonts CSS and font files | each visit requests `fonts.googleapis.com` / `fonts.gstatic.com` (visitor IP, user agent) | third party |
+| QR code to the GitHub profile | `api.qrserver.com` (fixed URL, no visitor data in the query) | each visit requests the image (visitor IP, user agent) | third party |
+| Language choice | button click | `localStorage["pj_lang"]` in the visitor's browser | that browser only |
+| Chat questions | visitor input | answered by local keyword rules; shown as text, never executed or sent anywhere | that page only |
+| Contact form code (`sendForm`, Web3Forms) | — | no form is rendered and the access key is the placeholder, so nothing is sent | inactive |
+
+No cookies, analytics or secrets are used. The CSP in `<head>` limits the hosts above. New-tab links use `rel="noopener"`. `tests/site.test.js` checks these boundaries.
+
+## Tests
+
+Requirements: Node.js 18 or newer (tested with 22.23), npm, and the Playwright version pinned in `package.json` (1.63.0) with its Chromium. Nothing else is needed: there is no build step and no paid runner, hardware or external service.
+
+From a clean checkout:
+
+```bash
+npm ci
+```
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
+Expected result: `21/21 passed` and exit code 0. The first test checks that `index.html` and `portfolio.html` are identical; the phone-path tests come next. `npm test` runs `node tests/site.test.js`. The first two commands need internet access to npm and the Playwright browser download; the tests themselves block all network requests and check the local files only. They assert that:
+
+- `index.html` and `portfolio.html` are identical;
+- on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll;
+- each project in the table above has a card in `#projects` with visible, translated links to its code and evidence (at 390 px and 1280 px);
+- the contact-section chat is described as keyword rules, not as a trained model, in every language (it is: `botReply` returns the first rule whose keyword is a substring of the question, otherwise a fallback);
+- every link that promises a download points to a file in this repository (none do today), the hero CV button and the chat's CV answer say "request", not "download", and the contact tiles' labels match their `mailto:`/`tel:`/GitHub targets;
+- at 320 px and 390 px, every project title in every language fits inside its card (nothing clipped, no card wider than the screen);
+- keyboard Tab order reaches the hero's main action in visual order (phone: 5 language buttons → CTA; desktop: 6 nav links → 5 language buttons → CTA), each stop on screen with a focus ring;
+- no project card offers or claims a live demo, and every link on a card goes to public GitHub code or evidence;
+- the static `<head>` (what link-preview bots read, without JavaScript) has a `<title>`, a 50–160 character `description`, and `og:title`/`og:description` equal to them, with `og:url` and the canonical URL `https://pawel123j.github.io/`.
+;
+- on load the page contacts only `fonts.googleapis.com` and `api.qrserver.com`, chat input is shown as text and never run, only `pj_lang` is stored, every new-tab link has `noopener`, and the form key is still the placeholder.
+The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 
 ## Publishing checklist
 
