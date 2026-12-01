@@ -24,7 +24,7 @@ The website's **Projects** section shows these six as the first cards, in this o
 ## This website repository
 
 - `index.html` — portfolio website (HTML, CSS, JavaScript). `portfolio.html` is a byte-identical copy; keep both in sync.
-- `tests/site.test.js` — offline contract tests (see below).
+- `tests/site.test.js` — offline contract tests (see below); `package.json` / `package-lock.json` only pin the test tooling.
 - `pawel.png`, `pawelai.png` — site images.
 - No CV file is published. The hero button **Request CV** links to the contact section (`#contact`).
 - `GITHUB_PROFILE_README.md` — ready-to-copy profile introduction.
@@ -35,20 +35,32 @@ The website's **Projects** section shows these six as the first cards, in this o
 
 ## Tests
 
+Requirements: Node.js 18 or newer (tested with 22.23), npm, and the Playwright version pinned in `package.json` (1.63.0) with its Chromium. Nothing else is needed: there is no build step and no paid runner, hardware or external service.
+
+From a clean checkout:
+
 ```bash
-node tests/site.test.js
+npm ci
 ```
 
-Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playwright install chromium` if they are not installed globally). All network requests are blocked, so the tests check the local files only. They assert that:
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
+Expected result: `20/20 passed` and exit code 0. The first test checks that `index.html` and `portfolio.html` are identical; the phone-path tests come next. `npm test` runs `node tests/site.test.js`. The first two commands need internet access to npm and the Playwright browser download; the tests themselves block all network requests and check the local files only. They assert that:
 
 - `index.html` and `portfolio.html` are identical;
 - on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll;
-- each project in the table above has a card in `#projects` with visible, translated links to its code and evidence (at 390 px and 1280 px).
-- the contact-section chat is described as keyword rules, not as a trained model, in every language (it is: `botReply` returns the first rule whose keyword is a substring of the question, otherwise a fallback).
-- every link that promises a download points to a file in this repository (none do today), the hero CV button and the chat's CV answer say "request", not "download", and the contact tiles' labels match their `mailto:`/`tel:`/GitHub targets.
-- at 320 px and 390 px, every project title in every language fits inside its card (nothing clipped, no card wider than the screen).
+- each project in the table above has a card in `#projects` with visible, translated links to its code and evidence (at 390 px and 1280 px);
+- the contact-section chat is described as keyword rules, not as a trained model, in every language (it is: `botReply` returns the first rule whose keyword is a substring of the question, otherwise a fallback);
+- every link that promises a download points to a file in this repository (none do today), the hero CV button and the chat's CV answer say "request", not "download", and the contact tiles' labels match their `mailto:`/`tel:`/GitHub targets;
+- at 320 px and 390 px, every project title in every language fits inside its card (nothing clipped, no card wider than the screen);
 - keyboard Tab order reaches the hero's main action in visual order (phone: 5 language buttons → CTA; desktop: 6 nav links → 5 language buttons → CTA), each stop on screen with a focus ring;
-- no project card offers or claims a live demo, and every link on a card goes to public GitHub code or evidence.
+- no project card offers or claims a live demo, and every link on a card goes to public GitHub code or evidence;
 - the static `<head>` (what link-preview bots read, without JavaScript) has a `<title>`, a 50–160 character `description`, and `og:title`/`og:description` equal to them, with `og:url` and the canonical URL `https://pawel123j.github.io/`.
 
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
