@@ -168,6 +168,52 @@ test('chat answers by keyword: a known keyword hits its rule, a paraphrase falls
   await page.close();
 });
 
+// Contract 10/11: a link's label matches where it goes. A label that promises a
+// download must point to a file in this repository; the contact tiles' labels
+// match their mailto:/tel:/GitHub targets. CV.pdf was removed in 7fd6317.
+const DOWNLOAD = /pobierz|download|télécharg|laden|descarg|pdf/i;
+
+test('no link promises a download that does not exist, in every language', async browser => {
+  const page = await open(browser, { width: 390, height: 844 });
+  for (const lang of LANGS) {
+    await page.click(`nav .lang button[data-lang="${lang}"]`);
+    const links = await page.$$eval('a[href]', as => as.map(a => ({
+      text: a.textContent.replace(/\s+/g, ' ').trim(), href: a.getAttribute('href'), download: a.hasAttribute('download'),
+    })));
+    for (const l of links.filter(l => DOWNLOAD.test(l.text))) {
+      assert.ok(l.download || /\.pdf$/i.test(l.href), `${lang}: "${l.text}" promises a download but links to ${l.href}`);
+      assert.ok(fs.existsSync(path.join(ROOT, l.href)), `${lang}: "${l.text}" links to missing file ${l.href}`);
+    }
+    const cta = (await page.locator('.hero .cta a.btn.primary').textContent()).trim();
+    assert.equal(await page.locator('.hero .cta a.btn.primary').getAttribute('href'), '#contact');
+    assert.doesNotMatch(cta, /↓/, `${lang}: "${cta}" uses a download arrow for an in-page link`);
+  }
+  await page.close();
+});
+
+test('contact tiles: label matches the link scheme', async browser => {
+  const page = await open(browser, { width: 390, height: 844 });
+  const tiles = await page.$$eval('#contact a.ct-tile', as => as.map(a => ({
+    href: a.getAttribute('href'), lbl: a.querySelector('.ct-lbl').textContent })));
+  await page.close();
+  assert.equal(tiles.length, 3);
+  for (const t of tiles) {
+    const want = t.href.startsWith('mailto:') ? /mail/i : t.href.startsWith('tel:') ? /telefon/i : /github/i;
+    assert.match(t.lbl, want, `${t.href} has label "${t.lbl}"`);
+  }
+});
+
+test('chat answers about the CV without promising a PDF, in every language', async browser => {
+  const page = await open(browser, { width: 390, height: 844 });
+  for (const lang of LANGS) {
+    await page.click(`nav .lang button[data-lang="${lang}"]`);
+    const a = await ask(page, 'CV?');
+    assert.match(a, /CV/, `${lang}: CV rule still answers`);
+    assert.doesNotMatch(a, DOWNLOAD, `${lang}: "${a}" promises a download`);
+  }
+  await page.close();
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;

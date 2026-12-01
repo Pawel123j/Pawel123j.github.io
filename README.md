@@ -26,7 +26,7 @@ The website's **Projects** section shows these six as the first cards, in this o
 - `index.html` — portfolio website (HTML, CSS, JavaScript). `portfolio.html` is a byte-identical copy; keep both in sync.
 - `tests/site.test.js` — offline contract tests (see below).
 - `pawel.png`, `pawelai.png` — site images.
-- `CV.pdf` — résumé available on the website.
+- No CV file is published. The hero button **Request CV** links to the contact section (`#contact`).
 - `GITHUB_PROFILE_README.md` — ready-to-copy profile introduction.
 
 **To display the profile README on GitHub:** create a new **public** repository named exactly `Pawel123j` and copy the content of `GITHUB_PROFILE_README.md` to its root `README.md`. This website repository is separate and cannot directly display a GitHub profile README.
@@ -43,6 +43,7 @@ Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playw
 - on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll;
 - each project in the table above has a card in `#projects` with visible, translated links to its code and evidence (at 390 px and 1280 px).
 - the contact-section chat is described as keyword rules, not as a trained model, in every language (it is: `botReply` returns the first rule whose keyword is a substring of the question, otherwise a fallback).
+- every link that promises a download points to a file in this repository (none do today), the hero CV button and the chat's CV answer say "request", not "download", and the contact tiles' labels match their `mailto:`/`tel:`/GitHub targets.
 
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 
