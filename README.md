@@ -42,6 +42,7 @@ Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playw
 - `index.html` and `portfolio.html` are identical;
 - on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll;
 - each project in the table above has a card in `#projects` with visible, translated links to its code and evidence (at 390 px and 1280 px).
+- the contact-section chat is described as keyword rules, not as a trained model, in every language (it is: `botReply` returns the first rule whose keyword is a substring of the question, otherwise a fallback).
 
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 

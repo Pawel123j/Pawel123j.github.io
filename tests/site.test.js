@@ -132,6 +132,42 @@ test('flagship link labels are translated in every language', async browser => {
   assert.equal(seen.size, LANGS.length);
 });
 
+// Contract 07/08: the chat assistant is keyword rules (botReply: the first rule
+// whose keyword is a substring of the question wins), not a trained model.
+// Its description must say so in every language and must not claim training.
+const TRAINING = /trenow|train|entraîn|entrenad/i;
+const RULES = /reguł|rule|règle|regel|regla/i;
+
+test('chat subtitle describes keyword rules, not training, in every language', async browser => {
+  const page = await open(browser, { width: 390, height: 844 });
+  for (const lang of LANGS) {
+    await page.click(`nav .lang button[data-lang="${lang}"]`);
+    const sub = page.locator('.ai-sub');
+    const text = (await sub.textContent()).trim();
+    assert.doesNotMatch(text, TRAINING, `${lang}: "${text}" claims training`);
+    assert.match(text, RULES, `${lang}: "${text}" names keyword rules`);
+    const fits = await sub.evaluate(e => e.scrollWidth <= e.clientWidth + 1);
+    assert.ok(fits, `${lang}: subtitle fits its box at 390px`);
+  }
+  await page.close();
+});
+
+async function ask(page, q) {
+  const n = await page.locator('#chatBody .chat-msg.bot').count();
+  await page.fill('#chatInput', q);
+  await page.click('#chatSend');
+  await page.waitForFunction(n =>
+    document.querySelectorAll('#chatBody .chat-msg.bot:not(:has(.typing))').length > n, n);
+  return (await page.locator('#chatBody .chat-msg.bot').last().textContent()).trim();
+}
+
+test('chat answers by keyword: a known keyword hits its rule, a paraphrase falls back', async browser => {
+  const page = await open(browser, { width: 390, height: 844 });
+  assert.match(await ask(page, 'Twoje skille?'), /Najmocniej: SQL/);                 // keyword "skil"
+  assert.match(await ask(page, 'Jakie masz wykształcenie?'), /nie do końca rozumiem/); // no keyword
+  await page.close();
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
