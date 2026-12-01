@@ -21,12 +21,24 @@ Personal portfolio focused on **cybersecurity, data engineering and backend deve
 
 ## This website repository
 
-- `index.html` — portfolio website (HTML, CSS, JavaScript).
+- `index.html` — portfolio website (HTML, CSS, JavaScript). `portfolio.html` is a byte-identical copy; keep both in sync.
+- `tests/site.test.js` — offline contract tests (see below).
 - `pawel.png`, `pawelai.png` — site images.
 - `CV.pdf` — résumé available on the website.
 - `GITHUB_PROFILE_README.md` — ready-to-copy profile introduction.
 
 **To display the profile README on GitHub:** create a new **public** repository named exactly `Pawel123j` and copy the content of `GITHUB_PROFILE_README.md` to its root `README.md`. This website repository is separate and cannot directly display a GitHub profile README.
+
+## Tests
+
+```bash
+node tests/site.test.js
+```
+
+Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playwright install chromium` if they are not installed globally). All network requests are blocked, so the tests check the local files only. They assert that:
+
+- `index.html` and `portfolio.html` are identical;
+- on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll.
 
 ## Publishing checklist
 
