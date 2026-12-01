@@ -239,6 +239,68 @@ for (const width of [320, 390]) {
   });
 }
 
+// Contract 16/17: keyboard focus reaches the main action (hero CTA) in visual
+// order, every stop is on screen with a focus ring, hidden nav links are skipped.
+const LANG_STOPS = ['lang:pl', 'lang:en', 'lang:fr', 'lang:de', 'lang:es'];
+const NAV_STOPS = ['#home', '#about', '#skills', '#exp', '#projects', '#contact'];
+for (const [width, expected] of [
+  [390, [...LANG_STOPS, 'cta:#contact']],
+  [1280, [...NAV_STOPS, ...LANG_STOPS, 'cta:#contact']],
+]) {
+  test(`${width}px: Tab order from page start to the main action`, async browser => {
+    const page = await open(browser, { width, height: 844 });
+    const stops = [];
+    for (let i = 0; i < expected.length; i++) {
+      await page.keyboard.press('Tab');
+      const f = await page.evaluate(() => {
+        const e = document.activeElement, s = getComputedStyle(e), r = e.getBoundingClientRect();
+        return {
+          id: e.dataset.lang ? 'lang:' + e.dataset.lang
+            : (e.closest('.hero .cta') ? 'cta:' : '') + e.getAttribute('href'),
+          onScreen: r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.left >= 0 && r.right <= innerWidth,
+          ring: (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none',
+        };
+      });
+      assert.ok(f.onScreen, `stop ${i + 1} (${f.id}) is off screen`);
+      assert.ok(f.ring, `stop ${i + 1} (${f.id}) has no focus ring`);
+      stops.push(f.id);
+    }
+    assert.deepEqual(stops, expected);
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.lang), 'es', 'Shift+Tab goes back');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => location.hash === '#contact');
+    await page.close();
+  });
+}
+
+// Contract 19/20: no project has a public live demo (README "Demo status"), so a
+// card must not offer or claim one: no demo/live link, no placeholder href, and
+// any link it has goes to public GitHub evidence. "demo checkout" (ShopFlow) is a
+// feature of the app, not a deployment, and is allowed as text.
+test('project cards without a live demo offer no demo link or dead link', async browser => {
+  const page = await open(browser, { width: 390, height: 844 });
+  for (const lang of LANGS) {
+    await page.click(`nav .lang button[data-lang="${lang}"]`);
+    const cards = await page.$$eval('#projects .project', cs => cs.map(c => ({
+      name: c.querySelector('h4').textContent.trim(),
+      links: [...c.querySelectorAll('a, [role=link], button')].map(a => ({
+        text: a.textContent.trim(), href: a.getAttribute('href') })),
+      text: c.textContent,
+    })));
+    for (const c of cards) {
+      assert.doesNotMatch(c.text, /live demo|na żywo|deployed|wdrożon|en ligne|en vivo|live-demo/i,
+        `${lang}: ${c.name} claims a live demo`);
+      for (const l of c.links) {
+        assert.doesNotMatch(l.text, /demo|live/i, `${lang}: ${c.name} has a demo link "${l.text}"`);
+        assert.match(l.href || '', /^https:\/\/github\.com\/Pawel123j\/\S+$/, `${lang}: ${c.name} link "${l.text}" → ${l.href}`);
+      }
+    }
+  }
+  await page.close();
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;

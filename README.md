@@ -45,6 +45,8 @@ Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playw
 - the contact-section chat is described as keyword rules, not as a trained model, in every language (it is: `botReply` returns the first rule whose keyword is a substring of the question, otherwise a fallback).
 - every link that promises a download points to a file in this repository (none do today), the hero CV button and the chat's CV answer say "request", not "download", and the contact tiles' labels match their `mailto:`/`tel:`/GitHub targets.
 - at 320 px and 390 px, every project title in every language fits inside its card (nothing clipped, no card wider than the screen).
+- keyboard Tab order reaches the hero's main action in visual order (phone: 5 language buttons → CTA; desktop: 6 nav links → 5 language buttons → CTA), each stop on screen with a focus ring;
+- no project card offers or claims a live demo, and every link on a card goes to public GitHub code or evidence.
 
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 
