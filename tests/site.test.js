@@ -214,6 +214,31 @@ test('chat answers about the CV without promising a PDF, in every language', asy
   await page.close();
 });
 
+// Contract 13/14: the longest project title (per language) fits inside its card
+// at 320px and 390px: no clipped text and no card wider than the viewport.
+for (const width of [320, 390]) {
+  test(`${width}px: the longest project title fits its card in every language`, async browser => {
+    const page = await open(browser, { width, height: 740 });
+    for (const lang of LANGS) {
+      await page.click(`nav .lang button[data-lang="${lang}"]`);
+      const titles = await page.$$eval('#projects .project h4', hs => hs.map(h => {
+        const card = h.closest('.project').getBoundingClientRect();
+        const r = h.getBoundingClientRect();
+        return { text: h.textContent.trim(), sw: h.scrollWidth, cw: h.clientWidth,
+          right: r.right, cardLeft: card.left, cardRight: card.right };
+      }));
+      const longest = titles.reduce((a, b) => (b.text.length > a.text.length ? b : a));
+      assert.ok(longest.text.length >= 27, `${lang}: longest title found ("${longest.text}")`);
+      for (const t of titles) {
+        assert.ok(t.sw <= t.cw + 1, `${lang}: "${t.text}" is clipped (${t.sw} > ${t.cw})`);
+        assert.ok(t.right <= t.cardRight, `${lang}: "${t.text}" sticks out of its card`);
+        assert.ok(t.cardLeft >= 0 && t.cardRight <= width, `${lang}: card of "${t.text}" is wider than the screen`);
+      }
+    }
+    await page.close();
+  });
+}
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;

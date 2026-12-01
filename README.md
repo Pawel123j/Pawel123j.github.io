@@ -44,6 +44,7 @@ Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playw
 - each project in the table above has a card in `#projects` with visible, translated links to its code and evidence (at 390 px and 1280 px).
 - the contact-section chat is described as keyword rules, not as a trained model, in every language (it is: `botReply` returns the first rule whose keyword is a substring of the question, otherwise a fallback).
 - every link that promises a download points to a file in this repository (none do today), the hero CV button and the chat's CV answer say "request", not "download", and the contact tiles' labels match their `mailto:`/`tel:`/GitHub targets.
+- at 320 px and 390 px, every project title in every language fits inside its card (nothing clipped, no card wider than the screen).
 
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 
