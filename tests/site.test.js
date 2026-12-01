@@ -342,6 +342,38 @@ test('share preview: the browser title does not change with the language switch'
   assert.deepEqual([...titles], [staticHead().title]);
 });
 
+// Task 26: trust boundaries. On load the page may contact only the font CDN and
+// the QR image service; a visitor's chat input is shown as text, never run; the
+// only thing stored is the language choice; new-tab links use noopener; and the
+// form key is still the placeholder (no secret in the public file).
+test('trust boundaries: outbound hosts, chat input, storage, new tabs, no secrets', async browser => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const hosts = new Set();
+  await page.route(/^https?:/, r => { hosts.add(new URL(r.request().url()).host); r.abort(); });
+  await page.goto('file://' + PAGE);
+  await page.fill('#chatInput', '<img src=x onerror="window.__pwn=1"> test@example.invalid'); // synthetic
+  await page.click('#chatSend');
+  await page.waitForFunction(() => document.querySelectorAll('#chatBody .chat-msg.user').length > 0);
+  await page.waitForTimeout(1200);
+  const userMsg = await page.textContent('#chatBody .chat-msg.user');
+  await page.click('nav .lang button[data-lang="en"]'); // re-renders the chat
+  const r = await page.evaluate(() => ({
+    pwn: !!window.__pwn,
+    storage: Object.keys(localStorage), cookies: document.cookie,
+    openerLeaks: [...document.querySelectorAll('a[target=_blank]')].filter(a => !/noopener/.test(a.rel)).length,
+  }));
+  await page.close();
+  assert.deepEqual([...hosts].sort(), ['api.qrserver.com', 'fonts.googleapis.com']);
+  assert.equal(r.pwn, false, 'chat input is not executed');
+  assert.match(userMsg, /<img src=x/, 'chat input is shown as text');
+  assert.deepEqual(r.storage, ['pj_lang']);
+  assert.equal(r.cookies, '');
+  assert.equal(r.openerLeaks, 0);
+  const html = fs.readFileSync(PAGE, 'utf8');
+  for (const m of html.matchAll(/name="access_key"[^>]*value="([^"]*)"/g)) assert.equal(m[1], 'WSTAW_TUTAJ_SWOJ_KLUCZ');
+  assert.doesNotMatch(html, /(api[_-]?key|secret|token)\s*[:=]\s*["'][A-Za-z0-9_\-]{20,}/i, 'no key-like literal');
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;

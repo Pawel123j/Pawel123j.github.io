@@ -33,6 +33,19 @@ The website's **Projects** section shows these six as the first cards, in this o
 
 **To display the profile README on GitHub:** create a new **public** repository named exactly `Pawel123j` and copy the content of `GITHUB_PROFILE_README.md` to its root `README.md`. This website repository is separate and cannot directly display a GitHub profile README.
 
+## Privacy and external services
+
+| Element | Data source | Where it goes | Visibility |
+| --- | --- | --- | --- |
+| Name, photo, city, role history, e-mail and phone number in the page | written by the owner in `index.html` | nowhere; static file | **public** to every visitor and in the repository |
+| Fonts | Google Fonts CSS and font files | each visit requests `fonts.googleapis.com` / `fonts.gstatic.com` (visitor IP, user agent) | third party |
+| QR code to the GitHub profile | `api.qrserver.com` (fixed URL, no visitor data in the query) | each visit requests the image (visitor IP, user agent) | third party |
+| Language choice | button click | `localStorage["pj_lang"]` in the visitor's browser | that browser only |
+| Chat questions | visitor input | answered by local keyword rules; shown as text, never executed or sent anywhere | that page only |
+| Contact form code (`sendForm`, Web3Forms) | — | no form is rendered and the access key is the placeholder, so nothing is sent | inactive |
+
+No cookies, analytics or secrets are used. The CSP in `<head>` limits the hosts above. New-tab links use `rel="noopener"`. `tests/site.test.js` checks these boundaries.
+
 ## Tests
 
 Requirements: Node.js 18 or newer (tested with 22.23), npm, and the Playwright version pinned in `package.json` (1.63.0) with its Chromium. Nothing else is needed: there is no build step and no paid runner, hardware or external service.
@@ -51,7 +64,7 @@ npx playwright install chromium
 npm test
 ```
 
-Expected result: `20/20 passed` and exit code 0. The first test checks that `index.html` and `portfolio.html` are identical; the phone-path tests come next. `npm test` runs `node tests/site.test.js`. The first two commands need internet access to npm and the Playwright browser download; the tests themselves block all network requests and check the local files only. They assert that:
+Expected result: `21/21 passed` and exit code 0. The first test checks that `index.html` and `portfolio.html` are identical; the phone-path tests come next. `npm test` runs `node tests/site.test.js`. The first two commands need internet access to npm and the Playwright browser download; the tests themselves block all network requests and check the local files only. They assert that:
 
 - `index.html` and `portfolio.html` are identical;
 - on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll;
@@ -62,7 +75,8 @@ Expected result: `20/20 passed` and exit code 0. The first test checks that `ind
 - keyboard Tab order reaches the hero's main action in visual order (phone: 5 language buttons → CTA; desktop: 6 nav links → 5 language buttons → CTA), each stop on screen with a focus ring;
 - no project card offers or claims a live demo, and every link on a card goes to public GitHub code or evidence;
 - the static `<head>` (what link-preview bots read, without JavaScript) has a `<title>`, a 50–160 character `description`, and `og:title`/`og:description` equal to them, with `og:url` and the canonical URL `https://pawel123j.github.io/`.
-
+;
+- on load the page contacts only `fonts.googleapis.com` and `api.qrserver.com`, chat input is shown as text and never run, only `pj_lang` is stored, every new-tab link has `noopener`, and the form key is still the placeholder.
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 
 ## Publishing checklist
