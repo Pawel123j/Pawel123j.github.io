@@ -29,6 +29,8 @@ The website's **Projects** section shows these six as the first cards, in this o
 - No CV file is published. The hero button **Request CV** links to the contact section (`#contact`).
 - `GITHUB_PROFILE_README.md` — ready-to-copy profile introduction.
 
+**Share preview:** the title and description shown when the link is shared come from `<title>` and `<meta name="description">` in `index.html`; keep `og:title` and `og:description` identical to them. There is no `og:image` yet, so previews show text only.
+
 **To display the profile README on GitHub:** create a new **public** repository named exactly `Pawel123j` and copy the content of `GITHUB_PROFILE_README.md` to its root `README.md`. This website repository is separate and cannot directly display a GitHub profile README.
 
 ## Tests
@@ -47,6 +49,7 @@ Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playw
 - at 320 px and 390 px, every project title in every language fits inside its card (nothing clipped, no card wider than the screen).
 - keyboard Tab order reaches the hero's main action in visual order (phone: 5 language buttons → CTA; desktop: 6 nav links → 5 language buttons → CTA), each stop on screen with a focus ring;
 - no project card offers or claims a live demo, and every link on a card goes to public GitHub code or evidence.
+- the static `<head>` (what link-preview bots read, without JavaScript) has a `<title>`, a 50–160 character `description`, and `og:title`/`og:description` equal to them, with `og:url` and the canonical URL `https://pawel123j.github.io/`.
 
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 

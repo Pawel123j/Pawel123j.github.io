@@ -301,6 +301,47 @@ test('project cards without a live demo offer no demo link or dead link', async 
   await page.close();
 });
 
+// Contract 22/23: link-preview bots read the static <head> without running
+// JavaScript. They must find a title and a description there, and Open Graph
+// tags that agree with them, pointing at the public URL.
+const SITE_URL = 'https://pawel123j.github.io/';
+function staticHead() {
+  const html = fs.readFileSync(PAGE, 'utf8');
+  const head = html.slice(0, html.indexOf('</head>'));
+  const decode = v => v && v.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const meta = key => decode((head.match(new RegExp(`<meta\\s+(?:name|property)="${key}"\\s+content="([^"]*)"`)) || [])[1]);
+  return {
+    title: decode((head.match(/<title>([^<]*)<\/title>/) || [])[1]),
+    description: meta('description'), ogTitle: meta('og:title'), ogDescription: meta('og:description'),
+    ogType: meta('og:type'), ogUrl: meta('og:url'), twitterCard: meta('twitter:card'),
+    canonical: (head.match(/<link\s+rel="canonical"\s+href="([^"]*)"/) || [])[1],
+  };
+}
+
+test('share preview: static <head> has title, description and matching Open Graph tags', async () => {
+  const h = staticHead();
+  assert.match(h.title || '', /^Paweł Jankowicz/, 'title starts with the name');
+  assert.ok(h.description, 'meta description is present');
+  assert.ok(h.description.length >= 50 && h.description.length <= 160, `description is 50–160 chars (${h.description.length})`);
+  assert.equal(h.ogTitle, h.title, 'og:title equals <title>');
+  assert.equal(h.ogDescription, h.description, 'og:description equals meta description');
+  assert.equal(h.ogType, 'website');
+  assert.equal(h.ogUrl, SITE_URL);
+  assert.equal(h.canonical, SITE_URL, 'canonical URL (portfolio.html is a copy)');
+  assert.equal(h.twitterCard, 'summary');
+});
+
+test('share preview: the browser title does not change with the language switch', async browser => {
+  const page = await open(browser, { width: 390, height: 844 });
+  const titles = new Set();
+  for (const lang of LANGS) {
+    await page.click(`nav .lang button[data-lang="${lang}"]`);
+    titles.add(await page.title());
+  }
+  await page.close();
+  assert.deepEqual([...titles], [staticHead().title]);
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
