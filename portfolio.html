@@ -255,6 +255,10 @@ section{padding:90px 0}
 .project p{color:var(--muted-2);font-size:13.5px;line-height:1.55}
 .project .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .project .tags span{font-size:10.5px;font-family:'JetBrains Mono';padding:4px 10px;border-radius:999px;background:rgba(168,140,255,.1);color:var(--violet);border:1px solid var(--line);letter-spacing:.5px}
+.project .proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.project .proof a{font-size:12.5px;font-family:'JetBrains Mono';padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--text);transition:all .2s}
+.project .proof a::after{content:" ↗"}
+.project .proof a:hover{border-color:var(--violet);color:var(--violet)}
 
 .timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .exp{position:relative;padding:26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,20,38,.55),rgba(12,12,22,.55));overflow:hidden;transition:all .25s}
@@ -658,6 +662,78 @@ footer .links a svg{width:16px;height:16px}
       <p data-i18n="proj_p">Mix bankowych usprawnień, AI-contentu, skryptów i domowego laba. Niektóre wyszły, niektóre się sypnęły — wszystkich się nauczyłem.</p>
     </div>
     <div class="projects-grid">
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🛡️</div></div>
+        <div class="body">
+          <h4>SOC Home Lab</h4>
+          <p data-i18n="fl_soc_p">Domowy SOC: Wazuh i Active Directory, reguły detekcji SIEM oraz dokumentacja infrastruktury.</p>
+          <div class="tags"><span>Wazuh</span><span>Active Directory</span><span>SIEM</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/tree/main/docs" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🚨</div></div>
+        <div class="body">
+          <h4>ScamShield Senior</h4>
+          <p data-i18n="fl_scam_p">Wykrywanie oszustw wymierzonych w seniorów — heurystyki, bezpieczny UX i testy aplikacji webowej.</p>
+          <div class="tags"><span>Heuristics</span><span>Secure UX</span><span>Web tests</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/scamshield" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/scamshield/tree/main/public/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">📈</div></div>
+        <div class="body">
+          <h4>TransactPulse</h4>
+          <p data-i18n="fl_tp_p">Potok danych finansowych: Kafka, Spark, Delta Lake i DuckDB, opisany w inżynierskim case study.</p>
+          <div class="tags"><span>Kafka</span><span>Spark</span><span>Delta Lake</span><span>DuckDB</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/TransactPulse" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/TransactPulse/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🛒</div></div>
+        <div class="body">
+          <h4>ShopFlow</h4>
+          <p data-i18n="fl_shop_p">Sklep full-stack: React, Express, Prisma, uwierzytelnianie i demonstracyjny checkout.</p>
+          <div class="tags"><span>React</span><span>Express</span><span>Prisma</span><span>Auth</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/E-commerce-fullstack" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/E-commerce-fullstack/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">📅</div></div>
+        <div class="body">
+          <h4>BookingFlow Studio</h4>
+          <p data-i18n="fl_book_p">Rezerwacje w przeglądarce: harmonogramy, strefy czasowe i zapis danych po stronie klienta.</p>
+          <div class="tags"><span>Scheduling</span><span>Time zones</span><span>JS</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/booking-browser" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
+        <div class="pic"><div class="emo">🐍</div></div>
+        <div class="body">
+          <h4>Elegant Snake</h4>
+          <p data-i18n="fl_snake_p">Gra w C# i Avalonii — zarządzanie stanem i testy automatyczne.</p>
+          <div class="tags"><span>C#</span><span>Avalonia</span><span>Tests</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/SNAKE" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
       <div class="project">
         <div class="pic"><div class="emo">🤖</div></div>
         <div class="body">
@@ -1077,6 +1153,14 @@ const I18N = {
     proj_kicker:"projekty", proj_h:"Wybrane", proj_h2:"projekty",
     proj_p:"Mix bankowych usprawnień, AI-contentu, skryptów i domowego laba. Niektóre wyszły, niektóre się sypnęły — wszystkich się nauczyłem.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"Domowy SOC: Wazuh i Active Directory, reguły detekcji SIEM oraz dokumentacja infrastruktury.",
+    fl_scam_p:"Wykrywanie oszustw wymierzonych w seniorów — heurystyki, bezpieczny UX i testy aplikacji webowej.",
+    fl_tp_p:"Potok danych finansowych: Kafka, Spark, Delta Lake i DuckDB, opisany w inżynierskim case study.",
+    fl_shop_p:"Sklep full-stack: React, Express, Prisma, uwierzytelnianie i demonstracyjny checkout.",
+    fl_book_p:"Rezerwacje w przeglądarce: harmonogramy, strefy czasowe i zapis danych po stronie klienta.",
+    fl_snake_p:"Gra w C# i Avalonii — zarządzanie stanem i testy automatyczne.",
+    proj_code:"Kod",
+    proj_evidence:"Dowód",
     proj_ai_p:"Próba kanału z AI-contentem: scenariusze w ChatGPT/Claude, generacja głosów w ElevenLabs, wideo w Kling AI, montaż w Premiere. Wyszło średnio — ale kupę wiedzy zostało.",
     proj1_h:"Banking Helpdesk Workflow",
     proj1_p:"Optymalizacja procesów wsparcia dla klientów firmowych Pekao — szybsza reakcja, lepsza dokumentacja zgłoszeń, mniej eskalacji.",
@@ -1154,6 +1238,14 @@ const I18N = {
     proj_kicker:"projects", proj_h:"Selected", proj_h2:"projects",
     proj_p:"A mix of banking improvements, AI content, scripts and a home lab. Some worked, some flopped — learned from all.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"Home SOC: Wazuh and Active Directory, SIEM detection rules and infrastructure documentation.",
+    fl_scam_p:"Detecting scams aimed at seniors — heuristics, secure UX and web app tests.",
+    fl_tp_p:"Financial data pipeline: Kafka, Spark, Delta Lake and DuckDB, described in an engineering case study.",
+    fl_shop_p:"Full-stack shop: React, Express, Prisma, authentication and a demo checkout.",
+    fl_book_p:"In-browser booking: scheduling, time zones and client-side persistence.",
+    fl_snake_p:"A C# and Avalonia game — state management and automated tests.",
+    proj_code:"Code",
+    proj_evidence:"Evidence",
     proj_ai_p:"Tried an AI-content channel: scripts in ChatGPT/Claude, voices in ElevenLabs, video in Kling AI, edits in Premiere. Didn't blow up — but the toolbox stayed.",
     proj1_h:"Banking Helpdesk Workflow",
     proj1_p:"Improving support for Pekao corporate clients — faster response, better ticket docs, fewer escalations.",
@@ -1231,6 +1323,14 @@ const I18N = {
     proj_kicker:"projets", proj_h:"Projets", proj_h2:"sélectionnés",
     proj_p:"Un mix d'optimisations bancaires, de contenu IA, de scripts et d'un home lab. Certains ont marché, d'autres se sont plantés — j'ai appris de chacun.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"SOC maison : Wazuh et Active Directory, règles de détection SIEM et documentation de l'infrastructure.",
+    fl_scam_p:"Détection des arnaques visant les seniors — heuristiques, UX sécurisée et tests de l'application web.",
+    fl_tp_p:"Pipeline de données financières : Kafka, Spark, Delta Lake et DuckDB, décrit dans une étude de cas technique.",
+    fl_shop_p:"Boutique full-stack : React, Express, Prisma, authentification et paiement de démonstration.",
+    fl_book_p:"Réservations dans le navigateur : planification, fuseaux horaires et persistance côté client.",
+    fl_snake_p:"Jeu en C# et Avalonia — gestion d'état et tests automatisés.",
+    proj_code:"Code",
+    proj_evidence:"Preuves",
     proj_ai_p:"Tentative de chaîne avec contenu IA : scripts dans ChatGPT/Claude, voix dans ElevenLabs, vidéo dans Kling AI, montage dans Premiere. N'a pas explosé — mais la boîte à outils est restée.",
     proj1_h:"Workflow Helpdesk Bancaire",
     proj1_p:"Amélioration du support pour les clients corporate Pekao — réponse plus rapide, meilleure documentation, moins d'escalades.",
@@ -1308,6 +1408,14 @@ const I18N = {
     proj_kicker:"projekte", proj_h:"Ausgewählte", proj_h2:"Projekte",
     proj_p:"Mix aus Banking-Verbesserungen, KI-Content, Skripten und Home Lab. Manches lief, manches floppte — aus allem gelernt.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"Heim-SOC: Wazuh und Active Directory, SIEM-Erkennungsregeln und Infrastruktur-Dokumentation.",
+    fl_scam_p:"Erkennung von Betrug an Senioren — Heuristiken, sichere UX und Tests der Web-App.",
+    fl_tp_p:"Finanzdaten-Pipeline: Kafka, Spark, Delta Lake und DuckDB, beschrieben in einer technischen Fallstudie.",
+    fl_shop_p:"Full-Stack-Shop: React, Express, Prisma, Authentifizierung und ein Demo-Checkout.",
+    fl_book_p:"Buchungen im Browser: Terminplanung, Zeitzonen und clientseitige Speicherung.",
+    fl_snake_p:"Ein Spiel in C# und Avalonia — State-Management und automatisierte Tests.",
+    proj_code:"Code",
+    proj_evidence:"Nachweis",
     proj_ai_p:"Versuch eines KI-Content-Kanals: Skripte in ChatGPT/Claude, Stimmen in ElevenLabs, Video in Kling AI, Schnitt in Premiere. Hat nicht gezündet — aber der Werkzeugkasten ist geblieben.",
     proj1_h:"Banking-Helpdesk-Workflow",
     proj1_p:"Optimierung des Supports für Pekao-Firmenkunden — schnellere Reaktion, bessere Doku, weniger Eskalationen.",
@@ -1385,6 +1493,14 @@ const I18N = {
     proj_kicker:"proyectos", proj_h:"Proyectos", proj_h2:"destacados",
     proj_p:"Mezcla de mejoras bancarias, contenido IA, scripts y home lab. Algunos salieron, otros se cayeron — de todos aprendí.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_soc_p:"SOC casero: Wazuh y Active Directory, reglas de detección SIEM y documentación de la infraestructura.",
+    fl_scam_p:"Detección de estafas dirigidas a personas mayores — heurísticas, UX segura y pruebas de la app web.",
+    fl_tp_p:"Pipeline de datos financieros: Kafka, Spark, Delta Lake y DuckDB, descrito en un caso de estudio técnico.",
+    fl_shop_p:"Tienda full-stack: React, Express, Prisma, autenticación y un checkout de demostración.",
+    fl_book_p:"Reservas en el navegador: planificación, zonas horarias y persistencia en el cliente.",
+    fl_snake_p:"Un juego en C# y Avalonia — gestión de estado y pruebas automatizadas.",
+    proj_code:"Código",
+    proj_evidence:"Evidencia",
     proj_ai_p:"Intento de canal con contenido IA: scripts en ChatGPT/Claude, voces en ElevenLabs, vídeo en Kling AI, montaje en Premiere. No explotó — pero la caja de herramientas se quedó.",
     proj1_h:"Workflow de Helpdesk Bancario",
     proj1_p:"Mejora del soporte para clientes corporativos de Pekao — respuesta más rápida, mejor documentación, menos escalados.",

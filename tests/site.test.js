@@ -75,6 +75,63 @@ test('phone 390x844: CTA is translated and works in every language', async brows
   assert.equal(labels.size, LANGS.length, 'each language has its own CTA label');
 });
 
+// Contract 04/05: every flagship project from the README table is a card on the
+// site with a public link to its code and to its evidence (the same URLs).
+function flagshipsFromReadme() {
+  const md = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const section = md.split('## Six selected public projects')[1].split('\n## ')[0];
+  return section.split('\n')
+    .map(l => l.match(/^\| \[([^\]]+)\]\(([^)]+)\) \|[^|]*\| \[[^\]]+\]\(([^)]+)\) \|$/))
+    .filter(Boolean)
+    .map(([, name, code, evidence]) => ({ name, code, evidence }));
+}
+
+test('README lists six flagship projects', async () => {
+  assert.equal(flagshipsFromReadme().length, 6);
+});
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+  test(`${viewport.width}px: each flagship card links to its code and evidence`, async browser => {
+    const page = await open(browser, viewport);
+    const cards = await page.$$eval('#projects .project.flagship', els => els.map(c => ({
+      name: c.querySelector('h4').textContent.trim(),
+      visible: c.getBoundingClientRect().height > 0,
+      links: [...c.querySelectorAll('a[href]')].map(a => ({
+        href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel,
+        w: a.getBoundingClientRect().width,
+      })),
+    })));
+    await page.close();
+    const expected = flagshipsFromReadme();
+    assert.deepEqual(cards.map(c => c.name), expected.map(e => e.name), 'flagship cards match the README, in order');
+    for (const [i, e] of expected.entries()) {
+      const c = cards[i];
+      assert.ok(c.visible, `${e.name}: card is visible`);
+      for (const url of [e.code, e.evidence]) {
+        const a = c.links.find(l => l.href === url);
+        assert.ok(a, `${e.name}: links to ${url}`);
+        assert.ok(a.text && a.w > 0, `${e.name}: link to ${url} is visible and labelled`);
+        assert.equal(a.target, '_blank');
+        assert.match(a.rel, /noopener/);
+      }
+    }
+  });
+}
+
+test('flagship link labels are translated in every language', async browser => {
+  const seen = new Set();
+  for (const lang of LANGS) {
+    const page = await open(browser, { width: 390, height: 844 }, lang);
+    const labels = await page.$$eval('#projects .project.flagship:first-child a', as => as.map(a => a.textContent.trim()));
+    const desc = await page.$eval('#projects .project.flagship:first-child p', p => p.textContent.trim());
+    await page.close();
+    assert.equal(labels.length, 2);
+    assert.ok(desc.length > 20, `${lang}: description present`);
+    seen.add(labels.join('|') + desc);
+  }
+  assert.equal(seen.size, LANGS.length);
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;

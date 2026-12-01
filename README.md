@@ -17,6 +17,8 @@ Personal portfolio focused on **cybersecurity, data engineering and backend deve
 | [BookingFlow Studio](https://github.com/Pawel123j/booking-browser) | Scheduling, time zones, client-side persistence | [Screenshots](https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots) |
 | [Elegant Snake](https://github.com/Pawel123j/SNAKE) | C#, Avalonia, state management, automated testing | [Gameplay screenshots](https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots) |
 
+The website's **Projects** section shows these six as the first cards, in this order, each with a **Code** and an **Evidence** link to the URLs above. This table is the source of truth: `tests/site.test.js` reads it and fails if a card or link on the site differs.
+
 **Demo status:** These links point to code, documentation and evidence, not necessarily live deployments. Each repository documents its scope and limitations. Check its Actions tab for the latest CI status.
 
 ## This website repository
@@ -38,7 +40,10 @@ node tests/site.test.js
 Requires Node.js and Playwright with Chromium (`npm i -D playwright && npx playwright install chromium` if they are not installed globally). All network requests are blocked, so the tests check the local files only. They assert that:
 
 - `index.html` and `portfolio.html` are identical;
-- on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll.
+- on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll;
+- each project in the table above has a card in `#projects` with visible, translated links to its code and evidence (at 390 px and 1280 px).
+
+The tests do not check that the GitHub links respond; check them in a browser after changing the table.
 
 ## Publishing checklist
 
