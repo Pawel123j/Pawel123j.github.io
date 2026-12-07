@@ -4,12 +4,13 @@ Personal portfolio focused on **cybersecurity, data engineering and backend deve
 
 🌐 **Website:** https://pawel123j.github.io  
 🧑‍💻 **GitHub:** https://github.com/Pawel123j  
-📄 **Proposed profile README:** [GITHUB_PROFILE_README.md](GITHUB_PROFILE_README.md)
+📄 **GitHub profile README:** [Pawel123j/Pawel123j](https://github.com/Pawel123j/Pawel123j) (draft kept in [GITHUB_PROFILE_README.md](GITHUB_PROFILE_README.md))
 
-## Six selected public projects
+## Selected public projects
 
 | Project | Skills demonstrated | Evidence |
 | --- | --- | --- |
+| [Aegis SOC Command Center](https://github.com/Pawel123j/Aegis-SOC-Command-Center) | Local mini-SIEM/SOAR: FastAPI, PostgreSQL, ClickHouse, Celery, React; log → alert → incident | ["Start here" walkthrough and dashboard screenshots](https://github.com/Pawel123j/Aegis-SOC-Command-Center#start-here) |
 | [SOC Home Lab](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-) | Wazuh, Active Directory, SIEM detection and infrastructure | [Documentation](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/tree/main/docs) |
 | [ScamShield Senior](https://github.com/Pawel123j/scamshield) | Scam detection heuristics, secure UX and web tests | [Screenshots](https://github.com/Pawel123j/scamshield/tree/main/public/screenshots) |
 | [TransactPulse](https://github.com/Pawel123j/TransactPulse) | Kafka, Spark, Delta Lake, DuckDB and financial data | [Engineering case study](https://github.com/Pawel123j/TransactPulse/blob/main/docs/CASE_STUDY.md) |
@@ -17,7 +18,7 @@ Personal portfolio focused on **cybersecurity, data engineering and backend deve
 | [BookingFlow Studio](https://github.com/Pawel123j/booking-browser) | Scheduling, time zones, client-side persistence | [Screenshots](https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots) |
 | [Elegant Snake](https://github.com/Pawel123j/SNAKE) | C#, Avalonia, state management, automated testing | [Gameplay screenshots](https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots) |
 
-The website's **Projects** section shows these six as the first cards, in this order, each with a **Code** and an **Evidence** link to the URLs above. This table is the source of truth: `tests/site.test.js` reads it and fails if a card or link on the site differs.
+The website's **Projects** section shows these seven as the first cards, in this order, each with a **Code** and an **Evidence** link to the URLs above. This table is the source of truth: `tests/site.test.js` reads it and fails if a card or link on the site differs.
 
 **Demo status:** These links point to code, documentation and evidence, not necessarily live deployments. Each repository documents its scope and limitations. Check its Actions tab for the latest CI status.
 
@@ -27,11 +28,9 @@ The website's **Projects** section shows these six as the first cards, in this o
 - `tests/site.test.js` — offline contract tests (see below); `package.json` / `package-lock.json` only pin the test tooling.
 - `pawel.png`, `pawelai.png` — site images.
 - No CV file is published. The hero button **Request CV** links to the contact section (`#contact`).
-- `GITHUB_PROFILE_README.md` — ready-to-copy profile introduction.
+- `GITHUB_PROFILE_README.md` — draft of the profile introduction. The published profile README lives in the separate public repository [Pawel123j/Pawel123j](https://github.com/Pawel123j/Pawel123j).
 
 **Share preview:** the title and description shown when the link is shared come from `<title>` and `<meta name="description">` in `index.html`; keep `og:title` and `og:description` identical to them. There is no `og:image` yet, so previews show text only.
-
-**To display the profile README on GitHub:** create a new **public** repository named exactly `Pawel123j` and copy the content of `GITHUB_PROFILE_README.md` to its root `README.md`. This website repository is separate and cannot directly display a GitHub profile README.
 
 ## Privacy and external services
 
@@ -81,9 +80,8 @@ The tests do not check that the GitHub links respond; check them in a browser af
 
 ## Publishing checklist
 
-- [x] Curated six public projects and evidence links
+- [x] Curated seven public projects and evidence links, with Aegis SOC first
 - [x] Added profile README draft
-- [ ] Create the dedicated profile repository and publish its README
-- [ ] Pin the six projects via GitHub profile settings
+- [ ] Pin the selected projects via GitHub profile settings
 - [ ] Confirm public live demos before claiming deployment
 - [ ] Repair remaining red CI checks before merging further PRs
