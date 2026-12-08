@@ -14,6 +14,7 @@ I build practical projects around security monitoring, fraud analysis, data pipe
 
 | Project | Engineering focus | Evidence / demo |
 | --- | --- | --- |
+| [Aegis SOC Command Center](https://github.com/Pawel123j/Aegis-SOC-Command-Center) | Local mini-SIEM/SOAR, log → alert → incident, FastAPI, ClickHouse, React | ["Start here" walkthrough](https://github.com/Pawel123j/Aegis-SOC-Command-Center#start-here) · [CI](https://github.com/Pawel123j/Aegis-SOC-Command-Center/actions) |
 | [SOC Home Lab — Wazuh & Active Directory](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-) | SIEM detection rules, ATT&CK scenarios, lab infrastructure | [Detection documentation](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/tree/main/docs) · [CI](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/actions) |
 | [ScamShield Senior](https://github.com/Pawel123j/scamshield) | Explainable phishing/scam heuristics, accessibility, PWA | [Screenshots](https://github.com/Pawel123j/scamshield/tree/main/public/screenshots) · [CI](https://github.com/Pawel123j/scamshield/actions) |
 | [TransactPulse](https://github.com/Pawel123j/TransactPulse) | Streaming lakehouse, Kafka, Spark, Delta Lake, DuckDB | [Architecture & case study](https://github.com/Pawel123j/TransactPulse/blob/main/docs/CASE_STUDY.md) · [CI](https://github.com/Pawel123j/TransactPulse/actions) |
@@ -25,7 +26,7 @@ I build practical projects around security monitoring, fraud analysis, data pipe
 
 ## How to explore
 
-1. Start with **SOC Home Lab** or **ScamShield** for security-focused work.
+1. Start with **Aegis SOC Command Center**, **SOC Home Lab** or **ScamShield** for security-focused work.
 2. Open **TransactPulse** for data architecture and pipeline design.
 3. Review screenshots, setup guides, tests and known limitations before running a project.
 4. Find additional work in [all public repositories](https://github.com/Pawel123j?tab=repositories).

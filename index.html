@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://api.qrserver.com; connect-src https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paweł Jankowicz — IT · FinTech · AI · Cybersecurity</title>
-<meta name="description" content="Portfolio Pawła Jankowicza: cyberbezpieczeństwo, dane i backend. Sześć projektów z kodem i dowodami na GitHubie, m.in. SOC Home Lab i TransactPulse.">
+<meta name="description" content="Portfolio Pawła Jankowicza: cyberbezpieczeństwo, dane i backend. Siedem projektów z kodem i dowodami na GitHubie, m.in. Aegis SOC i TransactPulse.">
 <link rel="canonical" href="https://pawel123j.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pawel123j.github.io/">
 <meta property="og:title" content="Paweł Jankowicz — IT · FinTech · AI · Cybersecurity">
-<meta property="og:description" content="Portfolio Pawła Jankowicza: cyberbezpieczeństwo, dane i backend. Sześć projektów z kodem i dowodami na GitHubie, m.in. SOC Home Lab i TransactPulse.">
+<meta property="og:description" content="Portfolio Pawła Jankowicza: cyberbezpieczeństwo, dane i backend. Siedem projektów z kodem i dowodami na GitHubie, m.in. Aegis SOC i TransactPulse.">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -671,6 +671,18 @@ footer .links a svg{width:16px;height:16px}
     </div>
     <div class="projects-grid">
       <div class="project flagship">
+        <div class="pic"><div class="emo">🛰️</div></div>
+        <div class="body">
+          <h4>Aegis SOC Command Center</h4>
+          <p data-i18n="fl_aegis_p">Lokalny mini-SIEM i SOAR: od logu przez alert do incydentu, z FastAPI, ClickHouse i panelem w React.</p>
+          <div class="tags"><span>FastAPI</span><span>ClickHouse</span><span>SIEM</span><span>SOAR</span></div>
+          <div class="proof">
+            <a href="https://github.com/Pawel123j/Aegis-SOC-Command-Center" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
+            <a href="https://github.com/Pawel123j/Aegis-SOC-Command-Center#start-here" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
+          </div>
+        </div>
+      </div>
+      <div class="project flagship">
         <div class="pic"><div class="emo">🛡️</div></div>
         <div class="body">
           <h4>SOC Home Lab</h4>
@@ -1161,6 +1173,7 @@ const I18N = {
     proj_kicker:"projekty", proj_h:"Wybrane", proj_h2:"projekty",
     proj_p:"Mix bankowych usprawnień, AI-contentu, skryptów i domowego laba. Niektóre wyszły, niektóre się sypnęły — wszystkich się nauczyłem.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_aegis_p:"Lokalny mini-SIEM i SOAR: od logu przez alert do incydentu, z FastAPI, ClickHouse i panelem w React.",
     fl_soc_p:"Domowy SOC: Wazuh i Active Directory, reguły detekcji SIEM oraz dokumentacja infrastruktury.",
     fl_scam_p:"Wykrywanie oszustw wymierzonych w seniorów — heurystyki, bezpieczny UX i testy aplikacji webowej.",
     fl_tp_p:"Potok danych finansowych: Kafka, Spark, Delta Lake i DuckDB, opisany w inżynierskim case study.",
@@ -1246,6 +1259,7 @@ const I18N = {
     proj_kicker:"projects", proj_h:"Selected", proj_h2:"projects",
     proj_p:"A mix of banking improvements, AI content, scripts and a home lab. Some worked, some flopped — learned from all.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_aegis_p:"Local mini-SIEM and SOAR: from a log line to an alert and an incident, with FastAPI, ClickHouse and a React dashboard.",
     fl_soc_p:"Home SOC: Wazuh and Active Directory, SIEM detection rules and infrastructure documentation.",
     fl_scam_p:"Detecting scams aimed at seniors — heuristics, secure UX and web app tests.",
     fl_tp_p:"Financial data pipeline: Kafka, Spark, Delta Lake and DuckDB, described in an engineering case study.",
@@ -1331,6 +1345,7 @@ const I18N = {
     proj_kicker:"projets", proj_h:"Projets", proj_h2:"sélectionnés",
     proj_p:"Un mix d'optimisations bancaires, de contenu IA, de scripts et d'un home lab. Certains ont marché, d'autres se sont plantés — j'ai appris de chacun.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_aegis_p:"Mini-SIEM et SOAR locaux : du journal à l'alerte puis à l'incident, avec FastAPI, ClickHouse et un tableau de bord React.",
     fl_soc_p:"SOC maison : Wazuh et Active Directory, règles de détection SIEM et documentation de l'infrastructure.",
     fl_scam_p:"Détection des arnaques visant les seniors — heuristiques, UX sécurisée et tests de l'application web.",
     fl_tp_p:"Pipeline de données financières : Kafka, Spark, Delta Lake et DuckDB, décrit dans une étude de cas technique.",
@@ -1416,6 +1431,7 @@ const I18N = {
     proj_kicker:"projekte", proj_h:"Ausgewählte", proj_h2:"Projekte",
     proj_p:"Mix aus Banking-Verbesserungen, KI-Content, Skripten und Home Lab. Manches lief, manches floppte — aus allem gelernt.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_aegis_p:"Lokales Mini-SIEM und SOAR: vom Logeintrag über den Alarm zum Incident, mit FastAPI, ClickHouse und React-Dashboard.",
     fl_soc_p:"Heim-SOC: Wazuh und Active Directory, SIEM-Erkennungsregeln und Infrastruktur-Dokumentation.",
     fl_scam_p:"Erkennung von Betrug an Senioren — Heuristiken, sichere UX und Tests der Web-App.",
     fl_tp_p:"Finanzdaten-Pipeline: Kafka, Spark, Delta Lake und DuckDB, beschrieben in einer technischen Fallstudie.",
@@ -1501,6 +1517,7 @@ const I18N = {
     proj_kicker:"proyectos", proj_h:"Proyectos", proj_h2:"destacados",
     proj_p:"Mezcla de mejoras bancarias, contenido IA, scripts y home lab. Algunos salieron, otros se cayeron — de todos aprendí.",
     proj_ai_h:"AI YouTube Lab (RIP)",
+    fl_aegis_p:"Mini-SIEM y SOAR locales: del registro a la alerta y al incidente, con FastAPI, ClickHouse y un panel en React.",
     fl_soc_p:"SOC casero: Wazuh y Active Directory, reglas de detección SIEM y documentación de la infraestructura.",
     fl_scam_p:"Detección de estafas dirigidas a personas mayores — heurísticas, UX segura y pruebas de la app web.",
     fl_tp_p:"Pipeline de datos financieros: Kafka, Spark, Delta Lake y DuckDB, descrito en un caso de estudio técnico.",

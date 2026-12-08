@@ -79,15 +79,18 @@ test('phone 390x844: CTA is translated and works in every language', async brows
 // site with a public link to its code and to its evidence (the same URLs).
 function flagshipsFromReadme() {
   const md = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  const section = md.split('## Six selected public projects')[1].split('\n## ')[0];
+  const section = md.split('## Selected public projects')[1].split('\n## ')[0];
   return section.split('\n')
     .map(l => l.match(/^\| \[([^\]]+)\]\(([^)]+)\) \|[^|]*\| \[[^\]]+\]\(([^)]+)\) \|$/))
     .filter(Boolean)
     .map(([, name, code, evidence]) => ({ name, code, evidence }));
 }
 
-test('README lists six flagship projects', async () => {
-  assert.equal(flagshipsFromReadme().length, 6);
+test('README lists seven flagship projects, Aegis SOC first', async () => {
+  const f = flagshipsFromReadme();
+  assert.equal(f.length, 7);
+  assert.equal(f[0].name, 'Aegis SOC Command Center');
+  assert.equal(f[0].evidence, 'https://github.com/Pawel123j/Aegis-SOC-Command-Center#start-here');
 });
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
