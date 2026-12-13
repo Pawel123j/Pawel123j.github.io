@@ -377,6 +377,34 @@ test('trust boundaries: outbound hosts, chat input, storage, new tabs, no secret
   assert.doesNotMatch(html, /(api[_-]?key|secret|token)\s*[:=]\s*["'][A-Za-z0-9_\-]{20,}/i, 'no key-like literal');
 });
 
+// Small screens: nothing in #contact or the hero may stick out past a 320px viewport
+// (the contact grid track used to be forced to ~361px by the chat's min-content width).
+test('320px: nothing in #contact or .hero overflows the viewport', async browser => {
+  const width = 320;
+  const page = await open(browser, { width, height: 740 });
+  const offenders = await page.evaluate(vw => {
+    const out = [];
+    for (const el of document.querySelectorAll('#contact, #contact *, .hero, .hero *')) {
+      if (el.closest('.track')) continue; // the marquee track is wider on purpose
+      let fixed = false;
+      for (let n = el; n && n !== document.body; n = n.parentElement) {
+        if (getComputedStyle(n).position === 'fixed') { fixed = true; break; }
+      }
+      if (fixed) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.right > vw + 0.5) {
+        const cls = typeof el.className === 'string' && el.className.trim()
+          ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+        out.push(`${el.tagName.toLowerCase()}${cls} right=${Math.round(r.right)}`);
+      }
+    }
+    return out;
+  }, width);
+  await page.close();
+  assert.equal(offenders.length, 0, `${offenders.length} element(s) extend past ${width}px:\n  ` + offenders.slice(0, 20).join('\n  '));
+});
+
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
