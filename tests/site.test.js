@@ -405,6 +405,32 @@ test('320px: nothing in #contact or .hero overflows the viewport', async browser
   assert.equal(offenders.length, 0, `${offenders.length} element(s) extend past ${width}px:\n  ` + offenders.slice(0, 20).join('\n  '));
 });
 
+// Card screenshots: each one is a file in this repository (img/projects/),
+// copied from the project's own repository, small, described by alt text and
+// actually decoded by the browser offline. A card without a real screenshot in
+// its repository (SOC Home Lab: its docs/screenshots/wazuh is empty on purpose)
+// keeps the icon instead of a made-up image.
+test('card screenshots are local files that load, with alt text and a size cap', async browser => {
+  const page = await open(browser, { width: 1280, height: 800 });
+  await page.$$eval('#projects img', imgs => imgs.forEach(i => { i.loading = 'eager'; }));
+  await page.waitForFunction(() => [...document.querySelectorAll('#projects img')].every(i => i.complete));
+  const imgs = await page.$$eval('#projects .project', cs => cs.map(c => {
+    const i = c.querySelector('.pic img');
+    return { name: c.querySelector('h4').textContent.trim(),
+      img: i && { src: i.getAttribute('src'), alt: i.alt, w: i.naturalWidth, shown: i.getBoundingClientRect().height } };
+  }));
+  await page.close();
+  const shots = imgs.filter(c => c.img);
+  assert.equal(shots.length, 6, 'six flagship cards show a screenshot');
+  for (const { name, img } of shots) {
+    assert.match(img.src, /^img\/projects\/[a-z-]+\.webp$/, `${name}: local WebP`);
+    assert.ok(img.w > 0 && img.shown > 0, `${name}: ${img.src} decodes and is visible`);
+    assert.ok(img.alt.length > 15, `${name}: alt text`);
+    assert.ok(fs.statSync(path.join(ROOT, img.src)).size <= 60 * 1024, `${name}: ${img.src} is at most 60 KB`);
+  }
+  assert.equal(imgs.find(c => c.name === 'SOC Home Lab').img, null, 'SOC Home Lab has no screenshot yet');
+});
+
 (async () => {
   const browser = await chromium.launch(process.env.CI_SYSTEM_CHROME === '1' ? { channel: 'chrome' } : {});
   let failed = 0;
