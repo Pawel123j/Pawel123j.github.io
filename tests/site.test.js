@@ -406,7 +406,7 @@ test('320px: nothing in #contact or .hero overflows the viewport', async browser
 });
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CI_SYSTEM_CHROME === '1' ? { channel: 'chrome' } : {});
   let failed = 0;
   for (const t of tests) {
     try { await t.fn(browser); console.log('ok   ' + t.name); }
