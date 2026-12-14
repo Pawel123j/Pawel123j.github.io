@@ -10,15 +10,15 @@ Personal portfolio focused on **cybersecurity, data engineering and backend deve
 
 | Project | Skills demonstrated | Evidence |
 | --- | --- | --- |
-| [Aegis SOC Command Center](https://github.com/Pawel123j/Aegis-SOC-Command-Center) | Local mini-SIEM/SOAR: FastAPI, PostgreSQL, ClickHouse, Celery, React; log → alert → incident | ["Start here" walkthrough and dashboard screenshots](https://github.com/Pawel123j/Aegis-SOC-Command-Center#start-here) |
-| [SOC Home Lab](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-) | Wazuh, Active Directory, SIEM detection and infrastructure | [Documentation](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/tree/main/docs) |
-| [ScamShield Senior](https://github.com/Pawel123j/scamshield) | Scam detection heuristics, secure UX and web tests | [Screenshots](https://github.com/Pawel123j/scamshield/tree/main/public/screenshots) |
-| [TransactPulse](https://github.com/Pawel123j/TransactPulse) | Kafka, Spark, Delta Lake, DuckDB and financial data | [Engineering case study](https://github.com/Pawel123j/TransactPulse/blob/main/docs/CASE_STUDY.md) |
-| [ShopFlow](https://github.com/Pawel123j/E-commerce-fullstack) | React, Express, Prisma, auth and a demo checkout | [Screenshots](https://github.com/Pawel123j/E-commerce-fullstack/tree/main/docs/screenshots) |
-| [BookingFlow Studio](https://github.com/Pawel123j/booking-browser) | Scheduling, time zones, client-side persistence | [Screenshots](https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots) |
-| [Elegant Snake](https://github.com/Pawel123j/SNAKE) | C#, Avalonia, state management, automated testing | [Gameplay screenshots](https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots) |
+| [Aegis SOC Command Center](https://github.com/Pawel123j/Aegis-SOC-Command-Center) | Local mini-SIEM/SOAR: FastAPI, PostgreSQL, ClickHouse, Celery, React; log → alert mapped to MITRE ATT&CK → incident, demo script checks duplicates | ["Start here" walkthrough and dashboard screenshots](https://github.com/Pawel123j/Aegis-SOC-Command-Center#start-here) |
+| [SOC Home Lab](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-) | Wazuh and Sigma rules mapped to MITRE ATT&CK, checked in CI on a real Wazuh 4.7.5 manager with synthetic events; AD lab as code (Vagrant, Ansible) | [Documentation](https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/tree/main/docs) |
+| [ScamShield Senior](https://github.com/Pawel123j/scamshield) | Local, explainable scam-signal rules for seniors (Next.js); no external API, no detection guarantee | [Screenshots](https://github.com/Pawel123j/scamshield/tree/main/public/screenshots) |
+| [TransactPulse](https://github.com/Pawel123j/TransactPulse) | Synthetic transactions through Kafka, Spark Structured Streaming, Delta Lake, DuckDB and Streamlit; end-to-end test in CI | [Engineering case study](https://github.com/Pawel123j/TransactPulse/blob/main/docs/CASE_STUDY.md) |
+| [ShopFlow](https://github.com/Pawel123j/E-commerce-fullstack) | React, Express, Prisma: sign-up, catalog, cart, coupon, checkout with stock reservation and idempotency key, order history; simulated payment | [Screenshots](https://github.com/Pawel123j/E-commerce-fullstack/tree/main/docs/screenshots) |
+| [BookingFlow Studio](https://github.com/Pawel123j/booking-browser) | Browser-only booking: time zones, reschedule, cancel, wait list, two-tab conflict guard (Web Locks) | [Screenshots](https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots) |
+| [Elegant Snake](https://github.com/Pawel123j/SNAKE) | C#, Avalonia, xUnit tests in CI on Linux and Windows | [Gameplay screenshots](https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots) |
 
-The website's **Projects** section shows these seven as the first cards, in this order, each with a **Code** and an **Evidence** link to the URLs above. This table is the source of truth: `tests/site.test.js` reads it and fails if a card or link on the site differs.
+The website's **Projects** section shows these seven as the first cards, in this order, each with a **Code** and an **Evidence** link to the URLs above. Card texts were last checked against each repository's `main` on 2026-12-14. This table is the source of truth: `tests/site.test.js` reads it and fails if a card or link on the site differs.
 
 **Demo status:** These links point to code, documentation and evidence, not necessarily live deployments. Each repository documents its scope and limitations. Check its Actions tab for the latest CI status.
 
@@ -27,6 +27,7 @@ The website's **Projects** section shows these seven as the first cards, in this
 - `index.html` — portfolio website (HTML, CSS, JavaScript). `portfolio.html` is a byte-identical copy; keep both in sync.
 - `tests/site.test.js` — offline contract tests (see below); `package.json` / `package-lock.json` only pin the test tooling.
 - `pawel.png`, `pawelai.png` — site images.
+- `img/projects/*.webp` — card screenshots (720×360), cropped from the screenshots each project keeps in its own repository (2026-12-14). SOC Home Lab has no card screenshot: its `docs/screenshots/wazuh` folder is empty until real Wazuh dashboard captures exist, so the card keeps its icon.
 - No CV file is published. The hero button **Request CV** links to the contact section (`#contact`).
 - `GITHUB_PROFILE_README.md` — draft of the profile introduction. The published profile README lives in the separate public repository [Pawel123j/Pawel123j](https://github.com/Pawel123j/Pawel123j).
 
@@ -63,7 +64,7 @@ npx playwright install chromium
 npm test
 ```
 
-Expected result: `21/21 passed` and exit code 0. The first test checks that `index.html` and `portfolio.html` are identical; the phone-path tests come next. `npm test` runs `node tests/site.test.js`. The first two commands need internet access to npm and the Playwright browser download; the tests themselves block all network requests and check the local files only. They assert that:
+Expected result: `23/23 passed` and exit code 0. The first test checks that `index.html` and `portfolio.html` are identical; the phone-path tests come next. `npm test` runs `node tests/site.test.js`. The first two commands need internet access to npm and the Playwright browser download; the tests themselves block all network requests and check the local files only. They assert that:
 
 - `index.html` and `portfolio.html` are identical;
 - on a phone (390×844 and 360×640), where the nav links are hidden, the hero's "View projects" link leads to `#projects` in every language, the section heading is not hidden under the fixed nav and there is no horizontal scroll;
@@ -75,8 +76,13 @@ Expected result: `21/21 passed` and exit code 0. The first test checks that `ind
 - no project card offers or claims a live demo, and every link on a card goes to public GitHub code or evidence;
 - the static `<head>` (what link-preview bots read, without JavaScript) has a `<title>`, a 50–160 character `description`, and `og:title`/`og:description` equal to them, with `og:url` and the canonical URL `https://pawel123j.github.io/`.
 ;
+- the six card screenshots are local WebP files of at most 60 KB that decode offline and have alt text, and SOC Home Lab has none;
 - on load the page contacts only `fonts.googleapis.com` and `api.qrserver.com`, chat input is shown as text and never run, only `pj_lang` is stored, every new-tab link has `noopener`, and the form key is still the placeholder.
 The tests do not check that the GitHub links respond; check them in a browser after changing the table.
+
+### Publishing check
+
+GitHub Pages publishes this repository from a branch, which runs `actions/jekyll-build-pages`. The CI job `pages-build` runs that same action on every pull request, checks that `index.html`, `portfolio.html` and the card screenshots come out byte-identical in `_site/`, and runs `npm test` against `_site/index.html` (`SITE_FILE`).
 
 ## Publishing checklist
 

@@ -28,3 +28,33 @@ jobs:
         env:
           CI_SYSTEM_CHROME: "1"
         run: npm test
+
+  # Build the site the way GitHub Pages does ("Deploy from a branch" runs this
+  # same action) and run the same contract tests on the built index.html.
+  pages-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build like GitHub Pages
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./
+          destination: ./_site
+      - name: Built output keeps the pages and card screenshots unchanged
+        run: |
+          for f in index.html portfolio.html img/projects/*.webp; do
+            cmp "$f" "_site/$f"
+          done
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Contract tests on the built page
+        env:
+          CI_SYSTEM_CHROME: "1"
+          SITE_FILE: ${{ github.workspace }}/_site/index.html
+        run: npm test

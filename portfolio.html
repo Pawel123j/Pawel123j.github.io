@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XExG5tfxD89LRRyETgTa2Nwh7W5DOry7sW7aL12APJk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://api.qrserver.com; connect-src https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-OkQbvP5dt1rroIxXzGy+nNXaUCbABZksqQn2mdKw6fo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://api.qrserver.com; connect-src https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paweł Jankowicz — IT · FinTech · AI · Cybersecurity</title>
 <meta name="description" content="Portfolio Pawła Jankowicza: cyberbezpieczeństwo, dane i backend. Siedem projektów z kodem i dowodami na GitHubie, m.in. Aegis SOC i TransactPulse.">
@@ -257,6 +257,8 @@ section{padding:90px 0}
   display:flex;align-items:center;justify-content:center;
 }
 .project .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, rgba(122,92,255,.4), transparent 60%)}
+.project .pic.shot::after{background:linear-gradient(180deg,transparent 60%,rgba(10,10,24,.45))}
+.project .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
 .project .pic .emo{font-size:60px;position:relative;z-index:1;filter:drop-shadow(0 6px 20px rgba(0,0,0,.4))}
 .project .body{padding:22px}
 .project h4{font-family:'Space Grotesk';font-size:19px;margin-bottom:8px;letter-spacing:-.01em}
@@ -672,11 +674,11 @@ footer .links a svg{width:16px;height:16px}
     </div>
     <div class="projects-grid">
       <div class="project flagship">
-        <div class="pic"><div class="emo">🛰️</div></div>
+        <div class="pic shot"><img src="img/projects/aegis-soc.webp" alt="Aegis SOC: wyjaśnienie alertu z dowodowym zdarzeniem w działającym panelu" width="720" height="360" loading="lazy" decoding="async"></div>
         <div class="body">
           <h4>Aegis SOC Command Center</h4>
-          <p data-i18n="fl_aegis_p">Lokalny mini-SIEM i SOAR: od logu przez alert do incydentu, z FastAPI, ClickHouse i panelem w React.</p>
-          <div class="tags"><span>FastAPI</span><span>ClickHouse</span><span>SIEM</span><span>SOAR</span></div>
+          <p data-i18n="fl_aegis_p">Lokalny mini-SIEM i SOAR: log → alert z mapowaniem MITRE ATT&amp;CK → incydent. Skrypt demo przechodzi tę ścieżkę przez API i sprawdza obsługę duplikatów.</p>
+          <div class="tags"><span>FastAPI</span><span>ClickHouse</span><span>React</span><span>MITRE ATT&amp;CK</span></div>
           <div class="proof">
             <a href="https://github.com/Pawel123j/Aegis-SOC-Command-Center" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
             <a href="https://github.com/Pawel123j/Aegis-SOC-Command-Center#start-here" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
@@ -687,8 +689,8 @@ footer .links a svg{width:16px;height:16px}
         <div class="pic"><div class="emo">🛡️</div></div>
         <div class="body">
           <h4>SOC Home Lab</h4>
-          <p data-i18n="fl_soc_p">Domowy SOC: Wazuh i Active Directory, reguły detekcji SIEM oraz dokumentacja infrastruktury.</p>
-          <div class="tags"><span>Wazuh</span><span>Active Directory</span><span>SIEM</span></div>
+          <p data-i18n="fl_soc_p">Reguły Wazuh i Sigma z mapowaniem MITRE ATT&amp;CK, sprawdzane w CI na prawdziwym menedżerze Wazuh 4.7.5 z syntetycznymi zdarzeniami. Lab AD (Vagrant, Ansible) opisany jako kod.</p>
+          <div class="tags"><span>Wazuh</span><span>Sigma</span><span>MITRE ATT&amp;CK</span><span>CI</span></div>
           <div class="proof">
             <a href="https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
             <a href="https://github.com/Pawel123j/SOC-Home-Lab-Wazuh-AD-/tree/main/docs" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
@@ -696,11 +698,11 @@ footer .links a svg{width:16px;height:16px}
         </div>
       </div>
       <div class="project flagship">
-        <div class="pic"><div class="emo">🚨</div></div>
+        <div class="pic shot"><img src="img/projects/scamshield.webp" alt="ScamShield: analiza podejrzanej wiadomości z oceną ryzyka" width="720" height="360" loading="lazy" decoding="async"></div>
         <div class="body">
           <h4>ScamShield Senior</h4>
-          <p data-i18n="fl_scam_p">Wykrywanie oszustw wymierzonych w seniorów — heurystyki, bezpieczny UX i testy aplikacji webowej.</p>
-          <div class="tags"><span>Heuristics</span><span>Secure UX</span><span>Web tests</span></div>
+          <p data-i18n="fl_scam_p">Edukacyjny asystent dla seniorów: lokalne reguły w przeglądarce oceniają SMS, e-mail lub opis rozmowy i wyjaśniają wykryte sygnały. Tekst nie trafia do zewnętrznego API; reguły nie gwarantują wykrycia.</p>
+          <div class="tags"><span>Next.js</span><span>Local rules</span><span>Vitest</span></div>
           <div class="proof">
             <a href="https://github.com/Pawel123j/scamshield" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
             <a href="https://github.com/Pawel123j/scamshield/tree/main/public/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
@@ -708,11 +710,11 @@ footer .links a svg{width:16px;height:16px}
         </div>
       </div>
       <div class="project flagship">
-        <div class="pic"><div class="emo">📈</div></div>
+        <div class="pic shot"><img src="img/projects/transactpulse.webp" alt="TransactPulse: panel offline na stałej, syntetycznej próbce Gold" width="720" height="360" loading="lazy" decoding="async"></div>
         <div class="body">
           <h4>TransactPulse</h4>
-          <p data-i18n="fl_tp_p">Potok danych finansowych: Kafka, Spark, Delta Lake i DuckDB, opisany w inżynierskim case study.</p>
-          <div class="tags"><span>Kafka</span><span>Spark</span><span>Delta Lake</span><span>DuckDB</span></div>
+          <p data-i18n="fl_tp_p">Syntetyczne transakcje: Kafka → Spark Structured Streaming → Delta Lake (bronze/silver/gold) → DuckDB i Streamlit. Pełny potok sprawdzany w CI testem end-to-end; decyzje opisane w case study.</p>
+          <div class="tags"><span>Kafka</span><span>Spark</span><span>Delta Lake</span><span>DuckDB</span><span>Airflow</span></div>
           <div class="proof">
             <a href="https://github.com/Pawel123j/TransactPulse" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
             <a href="https://github.com/Pawel123j/TransactPulse/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
@@ -720,11 +722,11 @@ footer .links a svg{width:16px;height:16px}
         </div>
       </div>
       <div class="project flagship">
-        <div class="pic"><div class="emo">🛒</div></div>
+        <div class="pic shot"><img src="img/projects/shopflow.webp" alt="ShopFlow: katalog produktów z lokalnymi ilustracjami" width="720" height="360" loading="lazy" decoding="async"></div>
         <div class="body">
           <h4>ShopFlow</h4>
-          <p data-i18n="fl_shop_p">Sklep full-stack: React, Express, Prisma, uwierzytelnianie i demonstracyjny checkout.</p>
-          <div class="tags"><span>React</span><span>Express</span><span>Prisma</span><span>Auth</span></div>
+          <p data-i18n="fl_shop_p">Lokalny sklep full-stack: rejestracja, katalog, koszyk, kupon i checkout z rezerwacją stanu magazynu i kluczem idempotencji, potem historia zamówień. Płatność jest symulowana.</p>
+          <div class="tags"><span>React</span><span>Express</span><span>Prisma</span><span>E2E</span></div>
           <div class="proof">
             <a href="https://github.com/Pawel123j/E-commerce-fullstack" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
             <a href="https://github.com/Pawel123j/E-commerce-fullstack/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
@@ -732,11 +734,11 @@ footer .links a svg{width:16px;height:16px}
         </div>
       </div>
       <div class="project flagship">
-        <div class="pic"><div class="emo">📅</div></div>
+        <div class="pic shot"><img src="img/projects/bookingflow.webp" alt="BookingFlow: wybór usługi i dostępne terminy w tygodniu" width="720" height="360" loading="lazy" decoding="async"></div>
         <div class="body">
           <h4>BookingFlow Studio</h4>
-          <p data-i18n="fl_book_p">Rezerwacje w przeglądarce: harmonogramy, strefy czasowe i zapis danych po stronie klienta.</p>
-          <div class="tags"><span>Scheduling</span><span>Time zones</span><span>JS</span></div>
+          <p data-i18n="fl_book_p">Rezerwacje w przeglądarce bez backendu: terminy w strefie czasowej specjalisty, przenoszenie, anulowanie i lista oczekujących. Dwie karty nie zarezerwują tego samego terminu (Web Locks).</p>
+          <div class="tags"><span>JS</span><span>Time zones</span><span>Web Locks</span><span>Vitest</span></div>
           <div class="proof">
             <a href="https://github.com/Pawel123j/booking-browser" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
             <a href="https://github.com/Pawel123j/booking-browser/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
@@ -744,11 +746,11 @@ footer .links a svg{width:16px;height:16px}
         </div>
       </div>
       <div class="project flagship">
-        <div class="pic"><div class="emo">🐍</div></div>
+        <div class="pic shot"><img src="img/projects/snake.webp" alt="Elegant Snake: plansza gry uruchomionej na Linuksie" width="720" height="360" loading="lazy" decoding="async"></div>
         <div class="body">
           <h4>Elegant Snake</h4>
-          <p data-i18n="fl_snake_p">Gra w C# i Avalonii — zarządzanie stanem i testy automatyczne.</p>
-          <div class="tags"><span>C#</span><span>Avalonia</span><span>Tests</span></div>
+          <p data-i18n="fl_snake_p">Snake w C# i Avalonii: plansza 26×26, trzy poziomy trudności, przeszkody i tabela wyników. Testy xUnit uruchamiane w CI na Linuksie i Windowsie.</p>
+          <div class="tags"><span>C#</span><span>Avalonia</span><span>xUnit</span></div>
           <div class="proof">
             <a href="https://github.com/Pawel123j/SNAKE" target="_blank" rel="noopener" data-i18n="proj_code">Kod</a>
             <a href="https://github.com/Pawel123j/SNAKE/tree/main/docs/screenshots" target="_blank" rel="noopener" data-i18n="proj_evidence">Dowód</a>
@@ -1187,13 +1189,13 @@ const I18N = {
     proj_kicker:"projekty", proj_h:"Wybrane", proj_h2:"projekty",
     proj_p:"Mix bankowych usprawnień, AI-contentu, skryptów i domowego laba. Niektóre wyszły, niektóre się sypnęły — wszystkich się nauczyłem.",
     proj_ai_h:"AI YouTube Lab (RIP)",
-    fl_aegis_p:"Lokalny mini-SIEM i SOAR: od logu przez alert do incydentu, z FastAPI, ClickHouse i panelem w React.",
-    fl_soc_p:"Domowy SOC: Wazuh i Active Directory, reguły detekcji SIEM oraz dokumentacja infrastruktury.",
-    fl_scam_p:"Wykrywanie oszustw wymierzonych w seniorów — heurystyki, bezpieczny UX i testy aplikacji webowej.",
-    fl_tp_p:"Potok danych finansowych: Kafka, Spark, Delta Lake i DuckDB, opisany w inżynierskim case study.",
-    fl_shop_p:"Sklep full-stack: React, Express, Prisma, uwierzytelnianie i demonstracyjny checkout.",
-    fl_book_p:"Rezerwacje w przeglądarce: harmonogramy, strefy czasowe i zapis danych po stronie klienta.",
-    fl_snake_p:"Gra w C# i Avalonii — zarządzanie stanem i testy automatyczne.",
+    fl_aegis_p:"Lokalny mini-SIEM i SOAR: log → alert z mapowaniem MITRE ATT&CK → incydent. Skrypt demo przechodzi tę ścieżkę przez API i sprawdza obsługę duplikatów.",
+    fl_soc_p:"Reguły Wazuh i Sigma z mapowaniem MITRE ATT&CK, sprawdzane w CI na prawdziwym menedżerze Wazuh 4.7.5 z syntetycznymi zdarzeniami. Lab AD (Vagrant, Ansible) opisany jako kod.",
+    fl_scam_p:"Edukacyjny asystent dla seniorów: lokalne reguły w przeglądarce oceniają SMS, e-mail lub opis rozmowy i wyjaśniają wykryte sygnały. Tekst nie trafia do zewnętrznego API; reguły nie gwarantują wykrycia.",
+    fl_tp_p:"Syntetyczne transakcje: Kafka → Spark Structured Streaming → Delta Lake (bronze/silver/gold) → DuckDB i Streamlit. Pełny potok sprawdzany w CI testem end-to-end; decyzje opisane w case study.",
+    fl_shop_p:"Lokalny sklep full-stack: rejestracja, katalog, koszyk, kupon i checkout z rezerwacją stanu magazynu i kluczem idempotencji, potem historia zamówień. Płatność jest symulowana.",
+    fl_book_p:"Rezerwacje w przeglądarce bez backendu: terminy w strefie czasowej specjalisty, przenoszenie, anulowanie i lista oczekujących. Dwie karty nie zarezerwują tego samego terminu (Web Locks).",
+    fl_snake_p:"Snake w C# i Avalonii: plansza 26×26, trzy poziomy trudności, przeszkody i tabela wyników. Testy xUnit uruchamiane w CI na Linuksie i Windowsie.",
     proj_code:"Kod",
     proj_evidence:"Dowód",
     proj_ai_p:"Próba kanału z AI-contentem: scenariusze w ChatGPT/Claude, generacja głosów w ElevenLabs, wideo w Kling AI, montaż w Premiere. Wyszło średnio — ale kupę wiedzy zostało.",
@@ -1273,13 +1275,13 @@ const I18N = {
     proj_kicker:"projects", proj_h:"Selected", proj_h2:"projects",
     proj_p:"A mix of banking improvements, AI content, scripts and a home lab. Some worked, some flopped — learned from all.",
     proj_ai_h:"AI YouTube Lab (RIP)",
-    fl_aegis_p:"Local mini-SIEM and SOAR: from a log line to an alert and an incident, with FastAPI, ClickHouse and a React dashboard.",
-    fl_soc_p:"Home SOC: Wazuh and Active Directory, SIEM detection rules and infrastructure documentation.",
-    fl_scam_p:"Detecting scams aimed at seniors — heuristics, secure UX and web app tests.",
-    fl_tp_p:"Financial data pipeline: Kafka, Spark, Delta Lake and DuckDB, described in an engineering case study.",
-    fl_shop_p:"Full-stack shop: React, Express, Prisma, authentication and a demo checkout.",
-    fl_book_p:"In-browser booking: scheduling, time zones and client-side persistence.",
-    fl_snake_p:"A C# and Avalonia game — state management and automated tests.",
+    fl_aegis_p:"Local mini-SIEM and SOAR: log → alert mapped to MITRE ATT&CK → incident. A demo script walks this path through the API and checks duplicate handling.",
+    fl_soc_p:"Wazuh and Sigma rules mapped to MITRE ATT&CK, checked in CI on a real Wazuh 4.7.5 manager with synthetic events. The AD lab (Vagrant, Ansible) is described as code.",
+    fl_scam_p:"An educational assistant for seniors: local rules in the browser score an SMS, e-mail or call description and explain the signals found. Text is not sent to any external API; rules do not guarantee detection.",
+    fl_tp_p:"Synthetic transactions: Kafka → Spark Structured Streaming → Delta Lake (bronze/silver/gold) → DuckDB and Streamlit. The full pipeline is checked by an end-to-end test in CI; decisions are explained in a case study.",
+    fl_shop_p:"Local full-stack shop: sign-up, catalog, cart, coupon and a checkout with stock reservation and an idempotency key, then order history. Payment is simulated.",
+    fl_book_p:"In-browser booking without a backend: slots in the specialist's time zone, rescheduling, cancelling and a wait list. Two tabs cannot book the same slot (Web Locks).",
+    fl_snake_p:"Snake in C# and Avalonia: a 26×26 board, three difficulty levels, obstacles and a high-score table. xUnit tests run in CI on Linux and Windows.",
     proj_code:"Code",
     proj_evidence:"Evidence",
     proj_ai_p:"Tried an AI-content channel: scripts in ChatGPT/Claude, voices in ElevenLabs, video in Kling AI, edits in Premiere. Didn't blow up — but the toolbox stayed.",
@@ -1359,13 +1361,13 @@ const I18N = {
     proj_kicker:"projets", proj_h:"Projets", proj_h2:"sélectionnés",
     proj_p:"Un mix d'optimisations bancaires, de contenu IA, de scripts et d'un home lab. Certains ont marché, d'autres se sont plantés — j'ai appris de chacun.",
     proj_ai_h:"AI YouTube Lab (RIP)",
-    fl_aegis_p:"Mini-SIEM et SOAR locaux : du journal à l'alerte puis à l'incident, avec FastAPI, ClickHouse et un tableau de bord React.",
-    fl_soc_p:"SOC maison : Wazuh et Active Directory, règles de détection SIEM et documentation de l'infrastructure.",
-    fl_scam_p:"Détection des arnaques visant les seniors — heuristiques, UX sécurisée et tests de l'application web.",
-    fl_tp_p:"Pipeline de données financières : Kafka, Spark, Delta Lake et DuckDB, décrit dans une étude de cas technique.",
-    fl_shop_p:"Boutique full-stack : React, Express, Prisma, authentification et paiement de démonstration.",
-    fl_book_p:"Réservations dans le navigateur : planification, fuseaux horaires et persistance côté client.",
-    fl_snake_p:"Jeu en C# et Avalonia — gestion d'état et tests automatisés.",
+    fl_aegis_p:"Mini-SIEM et SOAR locaux : journal → alerte mappée sur MITRE ATT&CK → incident. Un script de démo parcourt ce chemin via l'API et vérifie la gestion des doublons.",
+    fl_soc_p:"Règles Wazuh et Sigma mappées sur MITRE ATT&CK, vérifiées en CI sur un vrai manager Wazuh 4.7.5 avec des événements synthétiques. Le lab AD (Vagrant, Ansible) est décrit en code.",
+    fl_scam_p:"Assistant éducatif pour les seniors : des règles locales dans le navigateur évaluent un SMS, un e-mail ou un appel et expliquent les signaux trouvés. Le texte n'est envoyé à aucune API externe ; les règles ne garantissent pas la détection.",
+    fl_tp_p:"Transactions synthétiques : Kafka → Spark Structured Streaming → Delta Lake (bronze/silver/gold) → DuckDB et Streamlit. Le pipeline complet est vérifié en CI par un test de bout en bout ; les choix sont expliqués dans une étude de cas.",
+    fl_shop_p:"Boutique full-stack locale : inscription, catalogue, panier, coupon et paiement avec réservation du stock et clé d'idempotence, puis historique des commandes. Le paiement est simulé.",
+    fl_book_p:"Réservations dans le navigateur sans backend : créneaux dans le fuseau du spécialiste, report, annulation et liste d'attente. Deux onglets ne peuvent pas réserver le même créneau (Web Locks).",
+    fl_snake_p:"Snake en C# et Avalonia : plateau 26×26, trois niveaux de difficulté, obstacles et tableau des scores. Tests xUnit exécutés en CI sous Linux et Windows.",
     proj_code:"Code",
     proj_evidence:"Preuves",
     proj_ai_p:"Tentative de chaîne avec contenu IA : scripts dans ChatGPT/Claude, voix dans ElevenLabs, vidéo dans Kling AI, montage dans Premiere. N'a pas explosé — mais la boîte à outils est restée.",
@@ -1445,13 +1447,13 @@ const I18N = {
     proj_kicker:"projekte", proj_h:"Ausgewählte", proj_h2:"Projekte",
     proj_p:"Mix aus Banking-Verbesserungen, KI-Content, Skripten und Home Lab. Manches lief, manches floppte — aus allem gelernt.",
     proj_ai_h:"AI YouTube Lab (RIP)",
-    fl_aegis_p:"Lokales Mini-SIEM und SOAR: vom Logeintrag über den Alarm zum Incident, mit FastAPI, ClickHouse und React-Dashboard.",
-    fl_soc_p:"Heim-SOC: Wazuh und Active Directory, SIEM-Erkennungsregeln und Infrastruktur-Dokumentation.",
-    fl_scam_p:"Erkennung von Betrug an Senioren — Heuristiken, sichere UX und Tests der Web-App.",
-    fl_tp_p:"Finanzdaten-Pipeline: Kafka, Spark, Delta Lake und DuckDB, beschrieben in einer technischen Fallstudie.",
-    fl_shop_p:"Full-Stack-Shop: React, Express, Prisma, Authentifizierung und ein Demo-Checkout.",
-    fl_book_p:"Buchungen im Browser: Terminplanung, Zeitzonen und clientseitige Speicherung.",
-    fl_snake_p:"Ein Spiel in C# und Avalonia — State-Management und automatisierte Tests.",
+    fl_aegis_p:"Lokales Mini-SIEM und SOAR: Log → Alarm mit MITRE-ATT&CK-Zuordnung → Incident. Ein Demo-Skript geht diesen Weg über die API und prüft die Duplikat-Behandlung.",
+    fl_soc_p:"Wazuh- und Sigma-Regeln mit MITRE-ATT&CK-Zuordnung, in der CI auf einem echten Wazuh-4.7.5-Manager mit synthetischen Events geprüft. Das AD-Lab (Vagrant, Ansible) ist als Code beschrieben.",
+    fl_scam_p:"Lernassistent für Senioren: lokale Regeln im Browser bewerten SMS, E-Mail oder Anrufbeschreibung und erklären die gefundenen Signale. Der Text geht an keine externe API; die Regeln garantieren keine Erkennung.",
+    fl_tp_p:"Synthetische Transaktionen: Kafka → Spark Structured Streaming → Delta Lake (Bronze/Silver/Gold) → DuckDB und Streamlit. Die ganze Pipeline wird in der CI per End-to-End-Test geprüft; Entscheidungen erklärt eine Fallstudie.",
+    fl_shop_p:"Lokaler Full-Stack-Shop: Registrierung, Katalog, Warenkorb, Gutschein und Checkout mit Lagerreservierung und Idempotenzschlüssel, dann Bestellhistorie. Die Zahlung ist simuliert.",
+    fl_book_p:"Buchungen im Browser ohne Backend: Termine in der Zeitzone der Fachkraft, Verschieben, Stornieren und Warteliste. Zwei Tabs können nicht denselben Termin buchen (Web Locks).",
+    fl_snake_p:"Snake in C# und Avalonia: 26×26-Spielfeld, drei Schwierigkeitsstufen, Hindernisse und Bestenliste. xUnit-Tests laufen in der CI unter Linux und Windows.",
     proj_code:"Code",
     proj_evidence:"Nachweis",
     proj_ai_p:"Versuch eines KI-Content-Kanals: Skripte in ChatGPT/Claude, Stimmen in ElevenLabs, Video in Kling AI, Schnitt in Premiere. Hat nicht gezündet — aber der Werkzeugkasten ist geblieben.",
@@ -1531,13 +1533,13 @@ const I18N = {
     proj_kicker:"proyectos", proj_h:"Proyectos", proj_h2:"destacados",
     proj_p:"Mezcla de mejoras bancarias, contenido IA, scripts y home lab. Algunos salieron, otros se cayeron — de todos aprendí.",
     proj_ai_h:"AI YouTube Lab (RIP)",
-    fl_aegis_p:"Mini-SIEM y SOAR locales: del registro a la alerta y al incidente, con FastAPI, ClickHouse y un panel en React.",
-    fl_soc_p:"SOC casero: Wazuh y Active Directory, reglas de detección SIEM y documentación de la infraestructura.",
-    fl_scam_p:"Detección de estafas dirigidas a personas mayores — heurísticas, UX segura y pruebas de la app web.",
-    fl_tp_p:"Pipeline de datos financieros: Kafka, Spark, Delta Lake y DuckDB, descrito en un caso de estudio técnico.",
-    fl_shop_p:"Tienda full-stack: React, Express, Prisma, autenticación y un checkout de demostración.",
-    fl_book_p:"Reservas en el navegador: planificación, zonas horarias y persistencia en el cliente.",
-    fl_snake_p:"Un juego en C# y Avalonia — gestión de estado y pruebas automatizadas.",
+    fl_aegis_p:"Mini-SIEM y SOAR locales: registro → alerta mapeada a MITRE ATT&CK → incidente. Un script de demo recorre este camino por la API y comprueba los duplicados.",
+    fl_soc_p:"Reglas Wazuh y Sigma mapeadas a MITRE ATT&CK, comprobadas en CI en un gestor Wazuh 4.7.5 real con eventos sintéticos. El laboratorio AD (Vagrant, Ansible) está descrito como código.",
+    fl_scam_p:"Asistente educativo para personas mayores: reglas locales en el navegador evalúan un SMS, un correo o una llamada y explican las señales detectadas. El texto no se envía a ninguna API externa; las reglas no garantizan la detección.",
+    fl_tp_p:"Transacciones sintéticas: Kafka → Spark Structured Streaming → Delta Lake (bronze/silver/gold) → DuckDB y Streamlit. El pipeline completo se comprueba en CI con una prueba de extremo a extremo; las decisiones se explican en un caso de estudio.",
+    fl_shop_p:"Tienda full-stack local: registro, catálogo, carrito, cupón y checkout con reserva de stock y clave de idempotencia, luego historial de pedidos. El pago es simulado.",
+    fl_book_p:"Reservas en el navegador sin backend: horarios en la zona del especialista, cambio de fecha, cancelación y lista de espera. Dos pestañas no pueden reservar el mismo horario (Web Locks).",
+    fl_snake_p:"Snake en C# y Avalonia: tablero de 26×26, tres niveles de dificultad, obstáculos y tabla de puntuaciones. Pruebas xUnit en CI en Linux y Windows.",
     proj_code:"Código",
     proj_evidence:"Evidencia",
     proj_ai_p:"Intento de canal con contenido IA: scripts en ChatGPT/Claude, voces en ElevenLabs, vídeo en Kling AI, montaje en Premiere. No explotó — pero la caja de herramientas se quedó.",
